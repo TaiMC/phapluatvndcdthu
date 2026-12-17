@@ -19,3 +19,1826 @@
     --accent-soft: #fffbeb;
     --ok: #059669;
     --ok-soft: #ecfdf5;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-bright: #3b82f6;
+    --primary-soft: #172554;
+    --accent: #f59e0b;
+    --accent-soft: #451a03;
+    --ok: #34d399;
+    --ok-soft: #064e3b;
+    --err: #f87171;
+    --err-soft: #450a0a;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background .2s, color .2s;
+  }
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 62px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    padding: 6px 0;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    letter-spacing: 0.5px;
+  }
+  .brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--primary); }
+  .nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  /* Main */
+  main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  /* Error Banner */
+  #jsErrorBanner {
+    display: none;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+  }
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 55%, #0f172a 100%);
+    color: #fff;
+    border: none;
+    padding: 28px;
+  }
+  .hero h1 { font-size: clamp(22px, 4vw, 32px); line-height: 1.25; margin: 10px 0; }
+  .hero p { color: #dbeafe; font-size: 14.5px; max-width: 760px; }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+  }
+  .pill-amber { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  .pill-blue { background: var(--primary-soft); color: var(--primary); }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-primary { background: var(--primary-bright); color: #fff; border-color: var(--primary-bright); }
+  .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-warn { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-err { background: var(--err); color: #fff; border-color: var(--err); }
+  .btn-white { background: #fff; color: #1e3a8a; border-color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+  .stat-val { font-size: 26px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .stat-sub { font-size: 12px; color: var(--text-muted); }
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); }
+  .tc { text-align: center; }
+  /* Toolbar & Inputs */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  input[type="text"], select, textarea {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--primary-bright); }
+  /* Theory Accordion */
+  .theory-sec { display: block; }
+  .theory-sec.hidden { display: none; }
+  .acc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .acc-head {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--text);
+    border: none;
+    padding: 16px 20px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid transparent;
+  }
+  .acc-head:hover { background: var(--surface-2); }
+  .acc-item.open .acc-head { border-bottom-color: var(--border); background: var(--primary-soft); color: var(--primary); }
+  .acc-body { display: none; padding: 18px 20px; font-size: 14px; }
+  .acc-item.open .acc-body { display: block; }
+  .acc-body h4 { font-size: 14.5px; color: var(--primary); margin: 14px 0 6px; }
+  .acc-body h4:first-child { margin-top: 0; }
+  .acc-body ul, .acc-body ol { padding-left: 20px; margin: 6px 0 10px; }
+  .acc-body li { margin-bottom: 5px; }
+  .callout {
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin: 10px 0;
+    font-size: 13.5px;
+    border-left: 4px solid var(--primary-bright);
+    background: var(--primary-soft);
+  }
+  .callout-amber { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout-ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  /* Flashcards */
+  .fc-wrap { max-width: 640px; margin: 0 auto; }
+  .fc-card {
+    perspective: 1000px;
+    height: 240px;
+    cursor: pointer;
+    margin: 14px 0;
+  }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .fc-front { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; }
+  .fc-back { background: var(--surface); color: var(--text); border: 2px solid var(--primary-bright); transform: rotateY(180deg); }
+  /* Exam */
+  .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+  @media (max-width: 860px) { .exam-layout { grid-template-columns: 1fr; } }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: 9px;
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all .12s;
+  }
+  .opt-btn:hover { border-color: var(--primary-bright); }
+  .opt-btn.selected { border-color: var(--primary-bright); background: var(--primary-soft); font-weight: 600; }
+  .opt-key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .opt-btn.selected .opt-key { background: var(--primary-bright); color: #fff; }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .pal-btn {
+    height: 34px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pal-btn.answered { background: var(--primary-bright); color: #fff; border-color: var(--primary-bright); }
+  .pal-btn.flagged { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pal-btn.current { outline: 2px solid var(--ok); outline-offset: 1px; }
+  .timer-box {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .timer-warn { color: var(--err); border-color: var(--err); background: var(--err-soft); }
+  /* Progress Bars */
+  .bar-bg { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; background: var(--primary-bright); border-radius: 99px; }
+  /* Bank */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .q-ans {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--ok-soft);
+    border: 1px solid var(--ok);
+    font-size: 13px;
+  }
+  .q-ans.show { display: block; }
+  /* Modals & Toast - MANDATORY display:none & pointer-events:none when hidden */
+  .modal-overlay {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(15, 23, 42, 0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; pointer-events: auto; }
+  .modal-box {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 520px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  #toast {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  #toast.show { display: block; }
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<div id="jsErrorBanner"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <button type="button" class="brand" data-go-tab="home">
+      <span class="brand-badge">GE4091</span>
+      <span>
+        <div class="brand-title">Ôn thi Triết học Mác – Lênin</div>
+        <div class="brand-sub">Trường Đại học Đồng Tháp · 03 tín chỉ</div>
+      </span>
+    </button>
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button type="button" class="nav-btn active" data-tab-btn="home">Trang chủ</button>
+      <button type="button" class="nav-btn" data-tab-btn="theory">Lý thuyết & Flashcard</button>
+      <button type="button" class="nav-btn" data-tab-btn="exam">Thi thử 50 câu</button>
+      <button type="button" class="nav-btn" data-tab-btn="bank">Ngân hàng 200 câu</button>
+    </nav>
+    <button type="button" class="theme-btn" id="themeToggleBtn">🌙 Tối</button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="card hero">
+      <span class="pill">GE4091 · Khoa GDCT & QLGD · ĐH Đồng Tháp · 45 tiết LT / 105 tự học</span>
+      <h1>Ôn thi Triết học Mác – Lênin</h1>
+      <p>Ứng dụng đơn trang chạy hoàn toàn offline (không cần mạng, không CDN bắt buộc). Tổng hợp <strong>lý thuyết siêu chi tiết</strong> (tách riêng 2 Nguyên lý, 4 yêu cầu PPL, 6 Cặp phạm trù, 3 Quy luật), <strong>24 Flashcard 3D</strong>, <strong>thi thử 50 câu / 60 phút</strong> rút phân tầng chuẩn 12 ô ma trận và <strong>ngân hàng 200 câu hỏi</strong> khác nhau hoàn toàn.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-white" data-go-tab="theory">📚 Vào ôn lý thuyết chuyên sâu</button>
+        <button type="button" class="btn btn-ok" data-go-tab="exam">⏱️ Bắt đầu thi thử 50 câu (60 phút)</button>
+      </div>
+    </div>
+
+    <div id="resumeBanner" class="card callout callout-amber" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><strong>⏳ Bạn đang có một bài thi làm dở!</strong> Tiến độ và thời gian đã được lưu an toàn.</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" id="discardDraftBtn">Bỏ bài dở</button>
+          <button type="button" class="btn btn-sm btn-warn" id="resumeDraftBtn">Tiếp tục bài thi đang dở</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-label">Ngân hàng câu hỏi</div>
+        <div class="stat-val" id="statBankTotal">200</div>
+        <div class="stat-sub" id="statBankSplit">Ch1: 40 · Ch2: 80 · Ch3: 80</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cấu trúc đề thi</div>
+        <div class="stat-val">50 / 60'</div>
+        <div class="stat-sub">Đúng 12 ô ma trận (×4)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Số lần đã thi thử</div>
+        <div class="stat-val" id="statAttempts">0</div>
+        <div class="stat-sub">Lưu cục bộ trên trình duyệt</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Điểm cao nhất</div>
+        <div class="stat-val" id="statBestScore">—</div>
+        <div class="stat-sub">Thang điểm 10.0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:6px;">Chuẩn đầu ra (CLO) & Ma trận đề thi chuẩn 50 câu vs Ngân hàng 200 câu</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
+        <strong>CLO1:</strong> Nhớ, tái hiện khái niệm, nguyên lý, quy luật · <strong>CLO2:</strong> Hiểu, phân tích, so sánh mối liên hệ · <strong>CLO3:</strong> Vận dụng giải quyết tình huống thực tiễn · <strong>CLO5:</strong> Đánh giá, phản biện quan điểm sai trái.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">Chương học phần</th>
+              <th colspan="5" class="tc">Đề thi chuẩn (50 câu / 60 phút)</th>
+              <th colspan="5" class="tc">Ngân hàng thực tế (đếm động = ×4)</th>
+            </tr>
+            <tr>
+              <th class="tc">CLO1</th><th class="tc">CLO2</th><th class="tc">CLO3</th><th class="tc">CLO5</th><th class="tc">Tổng</th>
+              <th class="tc">CLO1</th><th class="tc">CLO2</th><th class="tc">CLO3</th><th class="tc">CLO5</th><th class="tc">Tổng</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="font-size:16px;">Lịch sử các lần thi gần đây</h2>
+          <button type="button" class="btn btn-sm" id="clearHistoryBtn">Xóa lịch sử</button>
+        </div>
+        <div id="historyContainer" style="font-size:13px;color:var(--text-muted);">Chưa có lượt thi thử nào.</div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16px;margin-bottom:8px;">Công cụ GitHub Pages & Sao lưu</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Xuất/nhập ngân hàng câu hỏi dưới dạng JSON chuẩn hoặc tải README hướng dẫn đưa lên GitHub Pages.</p>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-primary" id="exportJsonBtn">⬇️ Xuất questions.json</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆️ Nhập questions.json
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+          </label>
+          <button type="button" class="btn btn-sm" id="downloadReadmeBtn">📄 Tải README.md</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: LÝ THUYẾT & FLASHCARD ==================== -->
+  <section id="tab-theory" class="tab-panel">
+    <div class="card" style="padding:14px 16px;">
+      <div class="toolbar" style="margin-bottom:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn btn-sm btn-primary theory-filter-btn" data-tfilter="ch1">Chương 1</button>
+          <button type="button" class="btn btn-sm theory-filter-btn" data-tfilter="ch2">Chương 2 (Trọng tâm)</button>
+          <button type="button" class="btn btn-sm theory-filter-btn" data-tfilter="ch3">Chương 3</button>
+          <button type="button" class="btn btn-sm theory-filter-btn" data-tfilter="all">Tất cả 3 chương</button>
+          <button type="button" class="btn btn-sm theory-filter-btn" data-tfilter="fc">🗂️ Flashcard (24 thẻ)</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-sm" id="expandAllTheoryBtn">Mở rộng tất cả</button>
+          <button type="button" class="btn btn-sm" id="collapseAllTheoryBtn">Thu gọn tất cả</button>
+        </div>
+      </div>
+      <input type="text" id="theorySearchInput" placeholder="🔍 Tìm kiếm từ khóa trong lý thuyết (vd: toàn diện, chiết trung, ngụy biện, xoáy ốc, lượng - chất...)" style="width:100%;">
+    </div>
+
+    <!-- CHƯƠNG 1 -->
+    <div class="theory-sec" data-tsec="ch1">
+      <div class="acc-item open">
+        <button type="button" class="acc-head"><span>1.1 Triết học và vấn đề cơ bản của triết học (Giáo trình 2019, tr. 5–33)</span><span>▾</span></button>
+        <div class="acc-body">
+          <h4>1. Nguồn gốc ra đời của triết học (khoảng thế kỷ VIII–VI tr.CN)</h4>
+          <ul>
+            <li><strong>Nguồn gốc nhận thức:</strong> Trước khi triết học ra đời, con người nhận thức thế giới bằng tư duy huyền thoại, tín ngưỡng nguyên thủy (<em>Tô tem giáo</em>, <em>Bái vật giáo</em>, <em>Saman giáo</em>). Khi tư duy trừu tượng và năng lực khái quát hóa phát triển đến mức có thể hệ thống hóa thành tri thức lý luận chung nhất, triết học ra đời với tư cách ban đầu là <em>“khoa học của các khoa học”</em>.</li>
+            <li><strong>Nguồn gốc xã hội:</strong> Chế độ cộng sản nguyên thủy tan rã, xuất hiện phân công lao động xã hội, chế độ tư hữu tư liệu sản xuất, phân hóa giai cấp và nhà nước. Lao động trí óc tách khỏi lao động chân tay, hình thành tầng lớp trí thức chuyên nghiên cứu lý luận. C.Mác viết: <em>“Mọi triết học chân chính đều là tinh hoa về mặt tinh thần của thời đại mình.”</em></li>
+          </ul>
+          <h4>2. Thuật ngữ gốc & Định nghĩa</h4>
+          <ul>
+            <li><strong>Trung Quốc:</strong> Chữ <em>Triết</em> (哲/哲學) nghĩa là trí tuệ, sự truy tìm bản chất của đối tượng (thiên – địa – nhân).</li>
+            <li><strong>Ấn Độ:</strong> <em>Dar’sana</em> nghĩa là chiêm ngưỡng, hàm ý tri thức dựa trên lý trí, con đường dẫn tới lẽ phải.</li>
+            <li><strong>Hy Lạp:</strong> <em>Philosophia</em> (φιλοσοφία) nghĩa là yêu mến sự thông thái. <em>Socrates</em> dùng thuật ngữ “triết học” lần đầu; <em>Heraclitus</em> dùng “triết gia” (Philosophos) lần đầu.</li>
+            <li><strong>Định nghĩa Triết học Mác – Lênin:</strong> Hệ thống quan điểm lý luận chung nhất về thế giới và vị trí con người trong thế giới đó; là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy.</li>
+          </ul>
+          <h4>3. Đối tượng của triết học qua các thời kỳ lịch sử</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Thời kỳ</th><th>Đặc điểm đối tượng nghiên cứu</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Cổ đại</strong></td><td>Nền triết học tự nhiên — bao trùm hầu hết mọi tri thức khoa học tự nhiên và xã hội.</td></tr>
+                <tr><td><strong>Trung cổ (Tây Âu)</strong></td><td>Triết học kinh viện — trở thành “nô lệ của thần học”, chủ yếu chú giải tín điều Kitô giáo.</td></tr>
+                <tr><td><strong>Phục hưng – Cận đại</strong></td><td>Các khoa học chuyên ngành (vật lý, cơ học, toán học...) tách khỏi triết học; triết học gắn chặt khoa học thực nghiệm.</td></tr>
+                <tr><td><strong>Mác – Lênin</strong></td><td>Đoạn tuyệt quan niệm “khoa học của các khoa học”; nghiên cứu những quy luật chung nhất của tự nhiên, xã hội và tư duy.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>4. Thế giới quan & Triết học là hạt nhân lý luận</h4>
+          <ul>
+            <li>Thuật ngữ <em>Weltanschauung</em> do <strong>I.Kant (1790)</strong> dùng lần đầu trong <em>Phê phán năng lực phán đoán</em>.</li>
+            <li><strong>3 thành phần chủ yếu:</strong> <em>Tri thức</em> (cơ sở trực tiếp), <em>Niềm tin</em> (tri thức được kiểm nghiệm, cảm thụ) và <em>Lý tưởng</em> (trình độ phát triển cao nhất).</li>
+            <li><strong>4 hình thức:</strong> Thế giới quan huyền thoại, tôn giáo, khoa học và triết học.</li>
+            <li><strong>4 lý do triết học là hạt nhân lý luận của TGQ:</strong> (1) Bản thân triết học là TGQ; (2) Trong các TGQ khác, triết học luôn là thành phần quan trọng đóng vai trò nhân tố cốt lõi; (3) Triết học ảnh hưởng và chi phối trực tiếp đến mọi loại hình TGQ khác; (4) Thế giới quan triết học quy định mọi quan niệm khác của con người.</li>
+          </ul>
+          <h4>5. Vấn đề cơ bản của triết học (Ph.Ăngghen)</h4>
+          <p>Quan hệ giữa <strong>tư duy và tồn tại</strong> (hay <strong>ý thức và vật chất</strong>) gồm 2 mặt:</p>
+          <ul>
+            <li><strong>Mặt thứ nhất (Bản thể luận — cái nào có trước, quyết định?):</strong>
+              <ul>
+                <li><em>Chủ nghĩa duy vật (CNDV):</em> Vật chất có trước, quyết định ý thức. Gồm 3 hình thức lịch sử: <strong>Chất phác cổ đại</strong> (trực quan, đúng ở chỗ lấy tự nhiên giải thích tự nhiên), <strong>Siêu hình TK XV–XVIII</strong> (cơ giới, tĩnh tại), <strong>Biện chứng TK XIX</strong> (Mác–Ăngghen–Lênin).</li>
+                <li><em>Chủ nghĩa duy tâm (CNDT):</em> Ý thức có trước, quyết định vật chất. Gồm 2 phái: <strong>CNDT chủ quan</strong> (tuyệt đối hóa cảm giác cá nhân) và <strong>CNDT khách quan</strong> (ý niệm/tinh thần tuyệt đối tồn tại độc lập với con người).</li>
+                <li><em>Nhất nguyên luận</em> (thừa nhận 1 nguyên thể) vs <em>Nhị nguyên luận</em> (Descartes thừa nhận 2 thực thể song song, xét đến cùng trượt sang CNDT).</li>
+              </ul>
+            </li>
+            <li><strong>Mặt thứ hai (Nhận thức luận — con người có nhận thức được thế giới không?):</strong>
+              <ul>
+                <li><em>Thuyết Khả tri:</em> Khẳng định con người có thể nhận thức được bản chất thế giới.</li>
+                <li><em>Thuyết Bất khả tri (Agnosticism — Thomas Henry Huxley, 1869):</em> Phủ nhận hoặc nghi ngờ khả năng nhận thức bản chất thế giới (D.Hume; I.Kant với thuyết <em>“Vật tự nó” / Ding an sich</em>; Hoài nghi luận).</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>6. Biện chứng và siêu hình (So sánh 2 phương pháp tư duy)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiêu chí</th><th>Phương pháp siêu hình</th><th>Phương pháp biện chứng</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Cách nhìn</strong></td><td>Cô lập, tách rời, tĩnh tại nhất thời</td><td>Trong mối liên hệ phổ biến, vận động và phát triển</td></tr>
+                <tr><td><strong>Bản chất biến đổi</strong></td><td>Chỉ tăng/giảm thuần túy về lượng</td><td>Vừa biến đổi về lượng vừa dẫn đến bước nhảy về chất</td></tr>
+                <tr><td><strong>Nguồn gốc biến đổi</strong></td><td>Do lực tác động bên ngoài</td><td>Do đấu tranh giữa các mặt đối lập bên trong sự vật</td></tr>
+                <tr><td><strong>Ph.Ăngghen ví von</strong></td><td>“Chỉ thấy cây mà không thấy rừng”</td><td>“Thấy cả cây lẫn rừng”</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>3 hình thức lịch sử của phép biện chứng:</strong> (1) Tự phát thời cổ đại (trực quan, chưa chứng minh khoa học); (2) Duy tâm cổ điển Đức (Kant khởi đầu, Hegel hoàn thiện nhưng xuất phát từ ý niệm tuyệt đối); (3) Duy vật (Mác–Ăngghen–Lênin — khoa học và cách mạng).</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>1.2 Triết học Mác – Lênin và vai trò trong đời sống xã hội (tr. 34–59)</span><span>▾</span></button>
+        <div class="acc-body">
+          <h4>1. Điều kiện lịch sử ra đời (những năm 40 TK XIX)</h4>
+          <ul>
+            <li><strong>Kinh tế – xã hội:</strong> Cách mạng công nghiệp phát triển mạnh; mâu thuẫn tư sản – vô sản gay gắt. Thực tiễn đấu tranh của giai cấp vô sản (khởi nghĩa thợ dệt Lyon 1831/1834, phong trào Hiến chương Anh cuối thập niên 1830, khởi nghĩa Silesia Đức) đòi hỏi lý luận khoa học dẫn đường.</li>
+            <li><strong>3 nguồn gốc lý luận trực tiếp:</strong> (1) Triết học cổ điển Đức (cải tạo phép biện chứng Hegel + CNDV Feuerbach); (2) KTCT học cổ điển Anh (A.Smith, D.Ricardo); (3) CNXH không tưởng Pháp (Saint-Simon, Fourier).</li>
+            <li><strong>3 tiền đề khoa học tự nhiên:</strong> Định luật bảo toàn và chuyển hóa năng lượng; Thuyết tế bào; Thuyết tiến hóa của Charles Darwin.</li>
+            <li><strong>Nhân tố chủ quan:</strong> Thiên tài và hoạt động thực tiễn không mệt mỏi của C.Mác (1818–1883) và Ph.Ăngghen (1820–1895).</li>
+          </ul>
+          <h4>2. Ba thời kỳ hình thành và phát triển (C.Mác & Ph.Ăngghen)</h4>
+          <ul>
+            <li><strong>1841–1844:</strong> Chuyển từ duy tâm/dân chủ cách mạng sang duy vật/cộng sản (<em>Niên giám Pháp–Đức</em>, <em>Góp phần phê phán triết học pháp quyền của Hegel</em>).</li>
+            <li><strong>1844–1848:</strong> Đề xuất những nguyên lý cơ bản của triết học Mác (<em>Bản thảo KT-TH 1844</em>, <em>Gia đình thần thánh</em> 1845, <em>Luận cương về Feuerbach</em> 1845 [“vấn đề là cải tạo thế giới”], <em>Hệ tư tưởng Đức</em> 1845–1846, <em>Sự khốn cùng của triết học</em> 1847, <em>Tuyên ngôn ĐCS</em> 1848).</li>
+            <li><strong>1848–1895:</strong> Bổ sung và phát triển toàn diện (<em>Tư bản</em> tập 1 năm 1867, <em>Chống Đuyrinh</em>, <em>Biện chứng của tự nhiên</em>, <em>Nguồn gốc gia đình, tư hữu và nhà nước</em> 1884, <em>L.Phoiơbắc và sự cáo chung của triết học cổ điển Đức</em> 1886).</li>
+          </ul>
+          <h4>3. Giai đoạn V.I.Lênin & Thực chất cuộc cách mạng triết học</h4>
+          <ul>
+            <li><strong>Thực chất cách mạng:</strong> Thống nhất hữu cơ CNDV và PBC; sáng tạo CNDV lịch sử; thống nhất lý luận – thực tiễn; thống nhất tính đảng – tính khoa học; mang tính sáng tạo và nhân đạo cộng sản.</li>
+            <li><strong>3 thời kỳ Lênin (1893–1924):</strong> 1893–1907 (<em>Làm gì?</em>); 1907–1917 (<em>CNDV & CNKNPP</em> 1908, <em>Bút ký triết học</em> 1914–1916, <em>Nhà nước và cách mạng</em> 1917); 1917–1924 (<em>Sáng kiến vĩ đại</em> 1919, <em>Bệnh ấu trĩ tả khuynh</em>, <em>NEP</em> 1921, <em>Về tác dụng của CNDV chiến đấu</em> 1922 — “di chúc triết học”).</li>
+          </ul>
+          <div class="callout">
+            <strong>2 chức năng cơ bản:</strong> (1) <em>Thế giới quan DVBC</em>; (2) <em>Phương pháp luận chung nhất</em>. Cần tránh 2 thái cực: xem thường triết học → mò mẫm tùy tiện; tuyệt đối hóa triết học → giáo điều máy móc.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHƯƠNG 2 -->
+    <div class="theory-sec hidden" data-tsec="ch2">
+      <div class="acc-item open">
+        <button type="button" class="acc-head"><span>2.1 Vật chất và ý thức (tr. 60–92)</span><span>▾</span></button>
+        <div class="acc-body">
+          <h4>1. Quan niệm lịch sử & Định nghĩa vật chất của V.I.Lênin (1908)</h4>
+          <ul>
+            <li><strong>Cổ đại:</strong> Thales (nước), Heraclitus (lửa), Anaximenes (không khí), Anaximander (Apeirôn), Ấn Độ (Tứ đại), Trung Quốc (Ngũ hành), Leucippus & Democritus (nguyên tử).</li>
+            <li><strong>Khủng hoảng vật lý cuối XIX–đầu XX:</strong> Rơnghen tìm tia X (1895), Béccoren phóng xạ Urani (1896), Tômxơn điện tử (1897), Kaufman khối lượng biến đổi theo vận tốc (1901), Curie pôlôni/rađium (1898–1902), Einstein thuyết tương đối (1905/1916).</li>
+            <li><strong>Định nghĩa V.I.Lênin:</strong> <em>“Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào cảm giác.”</em> (3 nội dung: thực tại khách quan độc lập với ý thức; tác động giác quan sinh cảm giác; ý thức chỉ là phản ánh của nó).</li>
+          </ul>
+          <h4>2. Các hình thức tồn tại của vật chất</h4>
+          <ul>
+            <li><strong>Vận động:</strong> Thuộc tính cố hữu, phương thức tồn tại; <strong>tuyệt đối</strong>. 5 hình thức của Ăngghen: <em>cơ học → vật lý → hóa học → sinh học → xã hội</em> (phê phán chủ nghĩa cơ giới & Đácuyn xã hội). <strong>Đứng im</strong> là tương đối, tạm thời.</li>
+            <li><strong>Không gian (3 chiều) & Thời gian (1 chiều):</strong> Khách quan, gắn liền thống nhất với vật chất vận động.</li>
+            <li><strong>Tính thống nhất vật chất của thế giới:</strong> Chỉ có một thế giới duy nhất là thế giới vật chất, tồn tại khách quan, vĩnh viễn và thống nhất trong sự vận động.</li>
+          </ul>
+          <h4>3. Ý thức: Nguồn gốc, bản chất, kết cấu & AI</h4>
+          <ul>
+            <li><strong>Nguồn gốc tự nhiên (cần):</strong> Bộ óc người (14–15 tỷ tế bào thần kinh) + thuộc tính phản ánh (vô sinh → hữu sinh → tâm lý động vật → ý thức người).</li>
+            <li><strong>Nguồn gốc xã hội (đủ):</strong> <em>Lao động</em> và <em>Ngôn ngữ</em> (“vỏ vật chất” của tư duy).</li>
+            <li><strong>Bản chất:</strong> Hình ảnh chủ quan của thế giới khách quan; phản ánh tích cực, sáng tạo (3 mặt: trao đổi thông tin, mô hình hóa trong tư duy, chuyển hóa ra hiện thực).</li>
+            <li><strong>Kết cấu:</strong> Lớp ngang: <strong>tri thức (cốt lõi nhất)</strong>, tình cảm, niềm tin, ý chí. Chiều sâu: tự ý thức, tiềm thức, vô thức. <strong>AI</strong> là công cụ vật lý do con người lập trình, khác về bản chất với ý thức người.</li>
+          </ul>
+          <div class="callout callout-ok">
+            <strong>Ý nghĩa PPL (Mối quan hệ biện chứng VC – YT):</strong> Tôn trọng tính khách quan kết hợp phát huy tính năng động chủ quan (tránh đồng thời bệnh <em>chủ quan duy ý chí</em> và bệnh <em>thụ động, ỷ lại, bảo thủ</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- MỤC 2.2: CỰC KỲ CHI TIẾT -->
+      <div class="acc-item open">
+        <button type="button" class="acc-head"><span>2.2 Phép biện chứng duy vật: 2 Nguyên lý · 6 Cặp phạm trù · 3 Quy luật (ĐẶC BIỆT CHI TIẾT)</span><span>▾</span></button>
+        <div class="acc-body">
+          <div class="callout">
+            <strong>Khái niệm:</strong> <em>Biện chứng khách quan</em> (của thế giới vật chất) quyết định <em>biện chứng chủ quan</em> (của tư duy). V.I.Lênin gọi PBCDV là học thuyết về sự phát triển và xác định hạt nhân là sự thống nhất & đấu tranh của các mặt đối lập.
+          </div>
+
+          <h4>A. NGUYÊN LÝ 1: NGUYÊN LÝ VỀ MỐI LIÊN HỆ PHỔ BIẾN (tr. 94–97)</h4>
+          <ul>
+            <li><strong>Khái niệm:</strong> <em>Mối liên hệ</em> là phạm trù triết học chỉ sự ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau (biến đổi 1 cái làm cái kia biến đổi). Đối tượng vừa <em>liên hệ</em> vừa <em>cô lập</em> tương đối (VD: cơ thể sống và môi trường). <em>Mối liên hệ phổ biến</em> mở rộng sang cả đối tượng tinh thần.</li>
+            <li><strong>Cơ sở của mối liên hệ:</strong> <strong>Tính thống nhất vật chất của thế giới</strong> (bác bỏ Hegel coi do ý niệm tuyệt đối và Berkeley coi do cảm giác).</li>
+            <li><strong>3 Tính chất đầy đủ:</strong>
+              <ol>
+                <li><strong>Tính khách quan:</strong> Vốn có của bản thân sự vật (VC–VC, VC–TT, TT–TT), độc lập ý thức con người.</li>
+                <li><strong>Tính phổ biến:</strong> Tồn tại trong cả tự nhiên, xã hội, tư duy và ngay giữa các bộ phận trong 1 sự vật.</li>
+                <li><strong>Tính đa dạng, phong phú:</strong> Nhiều loại (không gian/thời gian, trực tiếp/gián tiếp, chủ yếu/thứ yếu, bản chất/không bản chất); phân loại mang tính tương đối.</li>
+              </ol>
+            </li>
+            <li><strong>Ý nghĩa PPL — NGUYÊN TẮC TOÀN DIỆN (đủ 4 yêu cầu bắt buộc):</strong>
+              <ol>
+                <li>Đặt đối tượng trong <strong>chỉnh thể thống nhất</strong> của tất cả các mặt, yếu tố, quan hệ gián tiếp (trích Lênin).</li>
+                <li>Rút ra mối liên hệ <strong>tất yếu, bản chất</strong> trong sự thống nhất hữu cơ nội tại (không liệt kê dàn trải).</li>
+                <li>Xem xét đối tượng trong quan hệ với sự vật khác, môi trường, không gian – thời gian (quá khứ – hiện tại – dự báo tương lai).</li>
+                <li>Đối lập với: <strong>phiến diện một chiều</strong>, xem xét dàn trải, <strong>thuật ngụy biện</strong> (đánh tráo MLH cơ bản ↔ không cơ bản) và <strong>chủ nghĩa chiết trung</strong> (lắp ghép vô nguyên tắc các MLH trái ngược).</li>
+              </ol>
+            </li>
+          </ul>
+          <p class="callout callout-ok"><strong>Ví dụ cụ thể:</strong> Khi học môn Triết học cần gắn lý thuyết với câu hỏi thực tiễn, tài liệu chính khóa, lịch sử tư tưởng và đời sống Việt Nam thay vì học thuộc máy móc từng câu rời rạc.</p>
+
+          <h4>B. NGUYÊN LÝ 2: NGUYÊN LÝ VỀ SỰ PHÁT TRIỂN (tr. 97–99)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Khái niệm</th><th>Phân biệt nội hàm chính xác</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Vận động</strong></td><td>Mọi sự biến đổi nói chung (có thể đi lên, đi xuống hoặc tuần hoàn).</td></tr>
+                <tr><td><strong>Phát triển</strong></td><td>Vận động theo khuynh hướng <strong>đi lên</strong>, từ thấp → cao, chất cũ → chất mới cao hơn.</td></tr>
+                <tr><td><strong>Tiến hóa</strong></td><td>Dạng phát triển từ từ, biến đổi hình thức, thích nghi để tồn tại.</td></tr>
+                <tr><td><strong>Tiến bộ</strong></td><td>Biến đổi theo <strong>giá trị tích cực</strong>, hoàn thiện hơn, có thể lượng hóa tiêu chí đánh giá.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Siêu hình vs Biện chứng (Lênin — <em>Bút ký triết học</em>):</strong> Siêu hình coi phát triển chỉ là tăng/giảm lượng, vòng tròn lặp lại do lực bên ngoài (“chết cứng, nghèo nàn”). Biện chứng coi là tự vận động đi lên qua bước nhảy do <strong>mâu thuẫn nội tại</strong> bên trong. Khuynh hướng chung: <strong>đường xoáy ốc</strong> (quanh co, kế thừa, có bước thụt lùi tạm thời).</li>
+            <li><strong>4 Tính chất đầy đủ:</strong> (1) <em>Khách quan</em> (nguồn gốc bên trong); (2) <em>Phổ biến</em> (tự nhiên, XH, tư duy); (3) <em>Kế thừa</em> (không xóa sạch trơn, giữ chọn lọc yếu tố tích cực); (4) <em>Đa dạng, phong phú</em> (khác nhau theo điều kiện, không gian, thời gian).</li>
+            <li><strong>Ý nghĩa PPL — NGUYÊN TẮC PHÁT TRIỂN (đủ 4 yêu cầu bắt buộc):</strong>
+              <ol>
+                <li>Đặt đối tượng trong sự vận động, phát hiện xu hướng biến đổi (hiện tại + dự báo tương lai).</li>
+                <li>Nhận rõ nhiều giai đoạn phát triển khác nhau để có phương pháp tác động phù hợp từng giai đoạn.</li>
+                <li>Sớm phát hiện, ủng hộ <strong>đối tượng mới hợp quy luật</strong>; chống <strong>bảo thủ, trì trệ, định kiến</strong>.</li>
+                <li>Biết <strong>kế thừa có chọn lọc</strong> yếu tố tích cực từ cái cũ và phát triển sáng tạo trong điều kiện mới.</li>
+              </ol>
+            </li>
+          </ul>
+          <div class="callout callout-amber"><strong>Nguyên tắc thứ ba — LỊCH SỬ – CỤ THỂ:</strong> Đặt sự vật trong hoàn cảnh lịch sử, không gian, thời gian cụ thể; tránh chủ nghĩa giáo điều, rập khuôn máy móc.</div>
+
+          <h4>C. SÁU CẶP PHẠM TRÙ CƠ BẢN (tr. 99–110)</h4>
+          <ol>
+            <li><strong>Cái riêng – Cái chung (& Cái đơn nhất):</strong> Chỉ cái riêng tồn tại độc lập; cái chung và cái đơn nhất tồn tại trong cái riêng. Khắc phục cả <em>Duy thực</em> lẫn <em>Duy danh</em> (Occam, Berkeley). <em>3 ý nghĩa PPL:</em> tìm cái chung từ nhiều cái riêng; cá biệt hóa khi vận dụng cái chung; tạo điều kiện chuyển cái đơn nhất tiến bộ thành cái chung.</li>
+            <li><strong>Nguyên nhân – Kết quả:</strong> Phân biệt nguyên nhân với <em>điều kiện</em> và <em>nguyên cớ</em>. Có 3 tính chất: khách quan, phổ biến, tất yếu. <em>3 ý nghĩa PPL:</em> muốn xóa hiện tượng xấu phải xóa nguyên nhân; ưu tiên nguyên nhân chủ yếu/bên trong; xét đồng thời nhiều nguyên nhân và tác động ngược của kết quả.</li>
+            <li><strong>Tất nhiên – Ngẫu nhiên:</strong> “Tất nhiên vạch đường đi cho mình thông qua vô số ngẫu nhiên”. <em>4 ý nghĩa PPL:</em> dựa vào tất nhiên làm cơ sở; không bỏ qua ngẫu nhiên (luôn dự phòng rủi ro); tìm tất nhiên sau ngẫu nhiên; chủ động tạo điều kiện chuyển hóa.</li>
+            <li><strong>Nội dung – Hình thức:</strong> Nội dung quyết định hình thức; hình thức tác động ngược (phù hợp → thúc đẩy; lạc hậu → kìm hãm). <em>3 ý nghĩa PPL:</em> chú trọng thay đổi nội dung trước; đổi mới hình thức kịp thời; dùng linh hoạt nhiều hình thức.</li>
+            <li><strong>Bản chất – Hiện tượng:</strong> Hiện tượng thường cải biến, xuyên tạc bản chất (Mác: nếu đồng nhất thì mọi khoa học đều thừa). <em>2 ý nghĩa PPL:</em> không dừng lại ở hiện tượng; đi sâu qua nhiều hiện tượng để nắm bản chất.</li>
+            <li><strong>Khả năng – Hiện thực:</strong> Phân biệt <em>khả năng thực</em> (tất nhiên) vs <em>khả năng hình thức</em> (ngẫu nhiên). <em>5 ý nghĩa PPL:</em> xuất phát từ hiện thực; dự tính nhiều khả năng; phân biệt khả năng thực/hình thức; tạo điều kiện biến khả năng tốt thành hiện thực; ngăn chặn khả năng xấu.</li>
+          </ol>
+
+          <h4>D. BA QUY LUẬT CƠ BẢN (Hệ thống hóa theo chuẩn Giáo trình 2019 không chuyên)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Quy luật</th><th>Vai trò & Nội dung chính</th><th>Ý nghĩa PPL & Sai lầm cần tránh</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Lượng – Chất</strong></td><td><strong>Cách thức</strong> phát triển: Độ → Điểm nút → Bước nhảy (đột biến/dần dần; toàn bộ/cục bộ).</td><td>Tích lũy đủ lượng trong độ; dám thực hiện bước nhảy. Tránh <strong>tả khuynh</strong> (nóng vội) và <strong>hữu khuynh</strong> (bảo thủ).</td></tr>
+                <tr><td><strong>2. Mâu thuẫn</strong><br><span class="pill pill-amber">HẠT NHÂN</span></td><td><strong>Nguồn gốc, động lực</strong>: Thống nhất (tương đối) và đấu tranh (tuyệt đối) giữa các mặt đối lập.</td><td>Tôn trọng mâu thuẫn khách quan; giải quyết bằng đấu tranh đúng lúc; phân loại mâu thuẫn.</td></tr>
+                <tr><td><strong>3. Phủ định của phủ định</strong></td><td><strong>Khuynh hướng đường xoáy ốc</strong>: Phủ định biện chứng có 2 đặc trưng (khách quan & kế thừa).</td><td>Tin vào cái mới; chống phủ định sạch trơn (siêu hình) hoặc bảo thủ bám cái cũ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>2.3 Lý luận nhận thức của chủ nghĩa duy vật biện chứng</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>3 hình thức thực tiễn:</strong> (1) <em>Sản xuất vật chất</em> (cơ bản, quyết định nhất); (2) Chính trị – xã hội; (3) Thực nghiệm khoa học.</li>
+            <li><strong>4 vai trò của thực tiễn:</strong> Cơ sở, động lực, mục đích của nhận thức và là <strong>tiêu chuẩn khách quan duy nhất kiểm tra chân lý</strong>.</li>
+            <li><strong>2 giai đoạn nhận thức:</strong> <em>Cảm tính / trực quan sinh động</em> (Cảm giác → Tri giác → Biểu tượng) → <em>Lý tính / tư duy trừu tượng</em> (Khái niệm → Phán đoán → Suy lý) → quay lại thực tiễn.</li>
+            <li><strong>Chân lý:</strong> Tri thức phù hợp hiện thực khách quan và được thực tiễn kiểm nghiệm. Có tính <em>khách quan</em>, <em>tương đối & tuyệt đối</em>, <em>cụ thể</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHƯƠNG 3 -->
+    <div class="theory-sec hidden" data-tsec="ch3">
+      <div class="acc-item open">
+        <button type="button" class="acc-head"><span>3.1 Học thuyết hình thái kinh tế – xã hội</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Phương thức sản xuất = LLSX + QHSX.</strong> Trong LLSX, <em>người lao động</em> quyết định nhất, <em>công cụ lao động</em> động nhất (khoa học đang trở thành LLSX trực tiếp). Trong QHSX, <em>sở hữu TLSX</em> quyết định nhất.</li>
+            <li><strong>Quy luật cơ bản nhất của lịch sử:</strong> QHSX phù hợp với trình độ phát triển của LLSX.</li>
+            <li><strong>CSHT (toàn bộ QHSX: thống trị, tàn dư, mầm mống) quyết định KTTT.</strong> Trong KTTT, <em>Nhà nước</em> tác động mạnh nhất. KTTT tác động trở lại CSHT (thúc đẩy hoặc kìm hãm).</li>
+            <li><strong>Quá trình lịch sử – tự nhiên:</strong> Tuân theo quy luật khách quan; Việt Nam “bỏ qua chế độ TBCN” là bỏ qua vị trí thống trị của QHSX/KTTT TBCN, vẫn kế thừa thành tựu KH–CN nhân loại.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>3.2 Giai cấp và dân tộc</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Giai cấp (Lênin — <em>Sáng kiến vĩ đại</em> 1919):</strong> Khác nhau cơ bản nhất là quan hệ đối với tư liệu sản xuất. Nguyên nhân trực tiếp ra đời giai cấp là chế độ tư hữu TLSX.</li>
+            <li><strong>Đấu tranh giai cấp:</strong> Kinh tế, chính trị (quyết định nhất), tư tưởng. Là động lực trực tiếp trong xã hội có đối kháng.</li>
+            <li><strong>Cộng đồng người:</strong> Thị tộc → Bộ lạc → Bộ tộc → Dân tộc. Giải quyết hài hòa quan hệ giai cấp – dân tộc – nhân loại.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>3.3 Nhà nước và cách mạng xã hội</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Nhà nước:</strong> Ra đời khi mâu thuẫn giai cấp không thể điều hòa được. <strong>3 đặc trưng phân biệt với thị tộc:</strong> quản lý theo lãnh thổ, quyền lực cưỡng chế chuyên nghiệp, chế độ thuế khóa. 2 chức năng: thống trị chính trị & xã hội.</li>
+            <li><strong>4 kiểu nhà nước:</strong> Chủ nô → Phong kiến → Tư sản → Vô sản (XHCN — “nhà nước nửa nhà nước”).</li>
+            <li><strong>Cách mạng xã hội:</strong> Vấn đề cơ bản là <em>chính quyền nhà nước</em>. Phân biệt <em>tình thế cách mạng</em> (khách quan — 3 dấu hiệu Lênin) và <em>thời cơ cách mạng</em>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>3.4 Ý thức xã hội</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Tồn tại xã hội</strong> (PTSX vật chất — quyết định nhất, điều kiện tự nhiên, dân số) quyết định <strong>ý thức xã hội</strong> (tâm lý XH & hệ tư tưởng; 7 hình thái).</li>
+            <li><strong>5 biểu hiện tính độc lập tương đối của YTXH:</strong> (1) Thường lạc hậu hơn TTXH; (2) Có thể vượt trước TTXH; (3) Có tính kế thừa; (4) Tác động qua lại giữa các hình thái; (5) Tác động trở lại TTXH.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-head"><span>3.5 Triết học về con người</span><span>▾</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>Con người là thực thể sinh học – xã hội; C.Mác: <em>“Trong tính hiện thực của nó, bản chất con người là tổng hòa những quan hệ xã hội”</em> (Luận cương về Feuerbach, 1845).</li>
+            <li>Tha hóa lao động gắn với sở hữu tư nhân (phát triển cao độ dưới CNTB).</li>
+            <li><strong>Quần chúng nhân dân</strong> là lực lượng quyết định sáng tạo lịch sử; lãnh tụ/vĩ nhân giữ vai trò định hướng, dẫn dắt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS (24 THẺ) -->
+    <div class="theory-sec hidden" data-tsec="fc">
+      <div class="fc-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--text-muted);">
+          <span id="fcCounter">Thẻ 1 / 24</span>
+          <span id="fcMasteredText" style="color:var(--ok);">Đã thuộc: 0 / 24</span>
+        </div>
+        <div class="fc-card" id="fcCard">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <span class="pill" id="fcTag" style="margin-bottom:12px;">Ch 1</span>
+              <div id="fcFront" style="font-size:18px;font-weight:700;line-height:1.45;"></div>
+              <div style="font-size:11.5px;color:#bfdbfe;margin-top:16px;">Nhấn vào thẻ để lật xem đáp án</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:8px;">Đáp án chuẩn</div>
+              <div id="fcBack" style="font-size:15px;line-height:1.55;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-sm" id="fcPrevBtn">← Thẻ trước</button>
+          <button type="button" class="btn btn-sm btn-ok" id="fcMasterBtn">✓ Đánh dấu Đã thuộc</button>
+          <button type="button" class="btn btn-sm" id="fcShuffleBtn">🔀 Xáo trộn</button>
+          <button type="button" class="btn btn-sm btn-primary" id="fcNextBtn">Thẻ tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: THI THỬ ==================== -->
+  <section id="tab-exam" class="tab-panel">
+    <!-- Setup -->
+    <div id="examSetupCard" class="card" style="max-width:720px;margin:0 auto;">
+      <h2 style="font-size:20px;margin-bottom:6px;">Thiết lập bài thi thử GE4091</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Thuật toán <strong>Fisher–Yates</strong> xáo trộn phân tầng đúng từng ô trong 12 ô ma trận và xáo trộn vị trí 4 đáp án A/B/C/D.</p>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <label style="border:2px solid var(--primary-bright);background:var(--primary-soft);padding:14px;border-radius:10px;cursor:pointer;display:flex;gap:10px;">
+          <input type="radio" name="examMode" value="matrix" checked style="margin-top:4px;">
+          <span><strong>Chuẩn Ma trận GE4091</strong><br><span style="font-size:12.5px;color:var(--text-muted);">50 câu / 60 phút (Ch1: 10, Ch2: 20, Ch3: 20)</span></span>
+        </label>
+        <label style="border:1px solid var(--border);padding:14px;border-radius:10px;cursor:pointer;display:flex;gap:10px;">
+          <input type="radio" name="examMode" value="custom" style="margin-top:4px;">
+          <span><strong>Luyện tập tùy chọn</strong><br><span style="font-size:12.5px;color:var(--text-muted);">Lọc theo Chương / CLO / Số câu</span></span>
+        </label>
+      </div>
+      <div id="customExamOptions" style="display:none;background:var(--surface-2);padding:14px;border-radius:10px;margin-bottom:16px;gap:10px;flex-wrap:wrap;">
+        <select id="examChSelect"><option value="all">Tất cả chương</option><option value="1">Chương 1</option><option value="2">Chương 2</option><option value="3">Chương 3</option></select>
+        <select id="examCloSelect"><option value="all">Tất cả CLO</option><option value="1">CLO1</option><option value="2">CLO2</option><option value="3">CLO3</option><option value="5">CLO5</option></select>
+        <select id="examCountSelect"><option value="10">10 câu</option><option value="20" selected>20 câu</option><option value="40">40 câu</option></select>
+      </div>
+      <button type="button" class="btn btn-primary" id="startExamBtn" style="width:100%;justify-content:center;padding:13px;font-size:15px;">🚀 Bắt đầu làm bài ngay</button>
+    </div>
+
+    <!-- Active Exam -->
+    <div id="examActiveBox" style="display:none;">
+      <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="timer-box" id="examTimerText">60:00</div>
+          <div style="font-size:13px;">Đã làm: <strong id="examDoneCount">0</strong> / <strong id="examTotalCount">50</strong></div>
+        </div>
+        <button type="button" class="btn btn-ok" id="openSubmitModalBtn">✓ Nộp bài</button>
+      </div>
+
+      <div class="exam-layout">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <span class="pill pill-blue" id="examQBadge">Câu 1</span>
+              <span class="pill pill-amber" id="examQMeta" style="margin-left:6px;">Ch1 · 1.1 · CLO1</span>
+            </div>
+            <button type="button" class="btn btn-sm" id="examFlagBtn">🚩 Đánh dấu xem lại</button>
+          </div>
+          <h3 id="examQText" style="font-size:16.5px;margin-bottom:16px;line-height:1.5;"></h3>
+          <div id="examOptionsBox"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+            <button type="button" class="btn" id="examPrevBtn">← Câu trước</button>
+            <button type="button" class="btn btn-primary" id="examNextBtn">Câu tiếp →</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="font-size:14px;margin-bottom:10px;">Lưới câu hỏi</h4>
+          <div class="palette-grid" id="examPalette"></div>
+          <div style="margin-top:12px;font-size:11.5px;color:var(--text-muted);display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+            <span>⬜ Chưa làm</span><span>🟦 Đã làm</span><span>🟨 Đánh dấu</span><span>🟩 Đang chọn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="examResultBox" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;">Kết quả bài thi</div>
+            <div style="font-size:40px;font-weight:800;line-height:1.1;"><span id="resScore">0.00</span> <span style="font-size:18px;color:var(--text-muted);">/ 10</span></div>
+            <div id="resMeta" style="font-size:13px;color:var(--text-muted);margin-top:4px;"></div>
+          </div>
+          <div style="display:flex;gap:10px;text-align:center;">
+            <div style="padding:10px 16px;border-radius:10px;background:var(--ok-soft);color:var(--ok);"><div style="font-size:22px;font-weight:800;" id="resCorrect">0</div><div style="font-size:11.5px;">Đúng</div></div>
+            <div style="padding:10px 16px;border-radius:10px;background:var(--err-soft);color:var(--err);"><div style="font-size:22px;font-weight:800;" id="resWrong">0</div><div style="font-size:11.5px;">Sai</div></div>
+            <div style="padding:10px 16px;border-radius:10px;background:var(--surface-2);"><div style="font-size:22px;font-weight:800;" id="resSkip">0</div><div style="font-size:11.5px;">Bỏ trống</div></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px;">
+          <div><h4 style="font-size:13.5px;margin-bottom:8px;">Tỷ lệ đúng theo Chương</h4><div id="resChartCh"></div></div>
+          <div><h4 style="font-size:13.5px;margin-bottom:8px;">Tỷ lệ đúng theo CLO</h4><div id="resChartClo"></div></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="newExamBtn">📝 Làm đề thi mới</button>
+          <button type="button" class="btn btn-sm rev-filter-btn btn-ok" data-rfilter="all">Tất cả</button>
+          <button type="button" class="btn btn-sm rev-filter-btn" data-rfilter="wrong">Chỉ câu sai</button>
+          <button type="button" class="btn btn-sm rev-filter-btn" data-rfilter="flagged">Đã đánh dấu</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: NGÂN HÀNG 200 CÂU ==================== -->
+  <section id="tab-bank" class="tab-panel">
+    <div class="card" style="padding:14px 16px;">
+      <div class="toolbar">
+        <input type="text" id="bankSearchInput" placeholder="🔍 Tìm kiếm trong 200 câu hỏi..." style="flex:1;min-width:220px;">
+        <select id="bankChFilter"><option value="all">Tất cả chương</option><option value="1">Chương 1 (40)</option><option value="2">Chương 2 (80)</option><option value="3">Chương 3 (80)</option></select>
+        <select id="bankCloFilter"><option value="all">Tất cả CLO</option><option value="1">CLO1 (80)</option><option value="2">CLO2 (60)</option><option value="3">CLO3 (40)</option><option value="5">CLO5 (20)</option></select>
+        <button type="button" class="btn btn-sm" id="bankToggleAllAnsBtn">Hiện tất cả đáp án</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);font-weight:600;" id="bankCountText">Hiển thị 0 / 200 câu</div>
+    </div>
+    <div id="bankList"></div>
+    <div id="bankPagination" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px;"></div>
+  </section>
+</main>
+
+<footer>
+  Ôn thi học phần <strong>Triết học Mác – Lênin (GE4091)</strong> · Trường Đại học Đồng Tháp · 03 tín chỉ · Bám sát Giáo trình 2019 (Không chuyên).
+</footer>
+
+<!-- SUBMIT MODAL -->
+<div class="modal-overlay" id="submitModal">
+  <div class="modal-box">
+    <h3 style="font-size:18px;margin-bottom:8px;">Xác nhận nộp bài?</h3>
+    <p id="submitModalMsg" style="font-size:14px;color:var(--text-muted);margin-bottom:16px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn" id="cancelSubmitBtn">Quay lại</button>
+      <button type="button" class="btn btn-ok" id="confirmSubmitBtn">Xác nhận nộp</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT FALLBACK MODAL -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal-box">
+    <h3 style="font-size:17px;margin-bottom:6px;" id="exportModalTitle">Sao chép nội dung</h3>
+    <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">Nếu trình duyệt chặn tải file tự động, hãy nhấn nút Sao chép bên dưới.</p>
+    <textarea id="exportTextarea" rows="8" style="width:100%;font-family:monospace;font-size:12px;" readonly></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button type="button" class="btn" id="closeExportModalBtn">Đóng</button>
+      <button type="button" class="btn btn-primary" id="copyExportBtn">📋 Sao chép</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ========== 0. ERROR GUARD & SAFE STORAGE (KHÔNG CHẾT JS TRONG IFRAME SANDBOX) ==========
+window.onerror = function(msg, url, line) {
+  var b = document.getElementById("jsErrorBanner");
+  if (b) {
+    b.style.display = "block";
+    b.textContent = "Lỗi JS: " + msg + " (dòng " + line + ")";
+  }
+  return false;
+};
+
+const storage = {
+  mem: {},
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return this.mem[k] ?? null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { this.mem[k] = String(v); } },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) { delete this.mem[k]; } }
+};
+
+function safeGetJSON(k, fb) {
+  try {
+    var v = storage.get(k);
+    return v ? JSON.parse(v) : fb;
+  } catch (e) { return fb; }
+}
+function safeSetJSON(k, v) {
+  try { storage.set(k, JSON.stringify(v)); } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function showToast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function() { el.classList.remove("show"); }, 2600);
+}
+
+// ========== 1. NGÂN HÀNG 200 CÂU HỎI CHUẨN 12 Ô MA TRẬN ==========
+// Ch1: 40 (16,12,8,4) | Ch2: 80 (32,24,16,8) | Ch3: 80 (32,24,16,8)
+const DEFAULT_QUESTIONS = [
+  // --- CHƯƠNG 1 · CLO1 (16 câu: 1..16) ---
+  {id:1,ch:1,sec:"1.1",clo:1,q:"Triết học ra đời ở cả phương Đông và phương Tây vào khoảng thời gian nào?",o:["TK VIII–VI tr.CN","TK V–III tr.CN","TK I–III sau CN","TK X–XII"],a:0,e:"Triết học ra đời khoảng thế kỷ VIII–VI tr.CN tại các trung tâm văn minh cổ đại phương Đông và phương Tây."},
+  {id:2,ch:1,sec:"1.1",clo:1,q:"Hai nguồn gốc cơ bản dẫn đến sự ra đời của triết học là gì?",o:["Kinh tế và chính trị","Nhận thức và xã hội","Tự nhiên và thần học","Tôn giáo và nghệ thuật"],a:1,e:"Triết học ra đời từ nguồn gốc nhận thức và nguồn gốc xã hội."},
+  {id:3,ch:1,sec:"1.1",clo:1,q:"Thuật ngữ \"Triết học\" lần đầu tiên được sử dụng trong trường phái nào?",o:["Aristotle","Socrates","Epicurus","Plato"],a:1,e:"Thuật ngữ \"Triết học\" xuất hiện lần đầu ở trường phái Socrates; \"Triết gia\" ở Heraclitus."},
+  {id:4,ch:1,sec:"1.1",clo:1,q:"Trong tiếng Hy Lạp cổ đại, \"Philosophia\" có nghĩa gốc là gì?",o:["Chiêm ngưỡng lẽ phải","Truy tìm bản chất","Yêu mến sự thông thái","Nghệ thuật biện luận"],a:2,e:"Philo-sophia nghĩa gốc là yêu mến sự thông thái."},
+  {id:5,ch:1,sec:"1.1",clo:1,q:"Thuật ngữ \"Dar'sana\" ở Ấn Độ cổ đại có nghĩa gốc là gì?",o:["Chiêm ngưỡng","Tranh luận","Tín ngưỡng","Thực nghiệm"],a:0,e:"Dar'sana nghĩa gốc là chiêm ngưỡng, hàm ý tri thức dựa trên lý trí."},
+  {id:6,ch:1,sec:"1.1",clo:1,q:"Khái niệm \"Thế giới quan\" (Weltanschauung) lần đầu được ai sử dụng?",o:["G. Hegel","I. Kant","F. Schelling","J. Goethe"],a:1,e:"I. Kant dùng lần đầu trong tác phẩm Phê phán năng lực phán đoán (1790)."},
+  {id:7,ch:1,sec:"1.1",clo:1,q:"Ba thành phần chủ yếu hợp thành thế giới quan là gì?",o:["Cảm giác, tri giác, biểu tượng","Tri thức, niềm tin và lý tưởng","Kinh nghiệm, thói quen, trực giác","Vật chất, ý thức, ngôn ngữ"],a:1,e:"Gồm tri thức (cơ sở), niềm tin và lý tưởng (trình độ cao nhất)."},
+  {id:8,ch:1,sec:"1.1",clo:1,q:"Theo Ph.Ăngghen, vấn đề cơ bản lớn của mọi triết học là gì?",o:["Quan hệ cá nhân và xã hội","Quan hệ tư duy và tồn tại","Quan hệ tự nhiên và khoa học","Quan hệ lý luận và thực tiễn"],a:1,e:"Đó là mối quan hệ giữa tư duy và tồn tại (ý thức và vật chất)."},
+  {id:9,ch:1,sec:"1.1",clo:1,q:"Thuật ngữ \"Bất khả tri\" (Agnosticism) được ai đưa ra năm 1869?",o:["David Hume","Immanuel Kant","Thomas Henry Huxley","René Descartes"],a:2,e:"Thomas Henry Huxley đưa ra thuật ngữ Agnosticism năm 1869."},
+  {id:10,ch:1,sec:"1.1",clo:1,q:"Ba hình thức lịch sử cơ bản của chủ nghĩa duy vật là gì?",o:["Tự phát, duy lý, thực chứng","Chất phác, siêu hình, biện chứng","Cổ đại, kinh viện, hiện sinh","Cơ giới, nhân bản, lịch sử"],a:1,e:"Gồm chất phác cổ đại, siêu hình (TK XV–XVIII) và biện chứng (TK XIX)."},
+  {id:11,ch:1,sec:"1.2",clo:1,q:"Ba nguồn gốc lý luận trực tiếp của chủ nghĩa Mác là gì?",o:["Triết học Hy Lạp, KTCT Pháp, CNXH Anh","Triết học cổ điển Đức, KTCT cổ điển Anh, CNXH không tưởng Pháp","Triết học Khai sáng, Sinh học Darwin, Vật lý Newton","Triết học kinh viện, KTCT Đức, CNXH phong kiến"],a:1,e:"Ba nguồn gốc lý luận trực tiếp của chủ nghĩa Mác."},
+  {id:12,ch:1,sec:"1.2",clo:1,q:"Ba phát minh lớn của khoa học tự nhiên làm tiền đề cho triết học Mác?",o:["Tia X, phóng xạ, điện tử","Bảo toàn & chuyển hóa năng lượng, thuyết tế bào, tiến hóa Darwin","Thuyết tương đối, lượng tử, di truyền học","Định luật Newton, bảng tuần hoàn, động cơ hơi nước"],a:1,e:"Ph.Ăngghen nêu bật 3 phát minh khoa học tự nhiên thế kỷ XIX này."},
+  {id:13,ch:1,sec:"1.2",clo:1,q:"Tác phẩm nào đánh dấu bước chuyển dứt khoát của C.Mác sang CNDV và CNCS (2/1844)?",o:["Bản thảo KT-TH 1844","Các bài viết trên Niên giám Pháp - Đức","Hệ tư tưởng Đức","Tuyên ngôn ĐCS"],a:1,e:"Các bài viết trên tạp chí Niên giám Pháp - Đức (2/1844)."},
+  {id:14,ch:1,sec:"1.2",clo:1,q:"Văn kiện nào chứa đựng \"mầm mống thiên tài của một thế giới quan mới\"?",o:["Gia đình thần thánh","Luận cương về Feuerbach","Sự khốn cùng của triết học","Nội chiến ở Pháp"],a:1,e:"Luận cương về Feuerbach (1845) nhấn mạnh vai trò cải tạo thế giới của thực tiễn."},
+  {id:15,ch:1,sec:"1.2",clo:1,q:"Tác phẩm nào được coi là \"di chúc triết học\" của V.I.Lênin?",o:["CNDV và CNKNPP","Bút ký triết học","Về tác dụng của CNDV chiến đấu","Nhà nước và cách mạng"],a:2,e:"Tác phẩm Về tác dụng của chủ nghĩa duy vật chiến đấu (1922)."},
+  {id:16,ch:1,sec:"1.2",clo:1,q:"Hai chức năng cơ bản nhất của triết học Mác – Lênin là gì?",o:["Nhận thức và thực nghiệm","Thế giới quan và phương pháp luận","Tuyên truyền và phê phán","Dự báo và quản lý kinh tế"],a:1,e:"Hai chức năng cơ bản là thế giới quan và phương pháp luận."},
+  // --- CHƯƠNG 1 · CLO2 (12 câu: 17..28) ---
+  {id:17,ch:1,sec:"1.1",clo:2,q:"Vì sao CNDV chất phác thời cổ đại về cơ bản được đánh giá là đúng?",o:["Chứng minh bằng thực nghiệm hiện đại","Lấy giới tự nhiên để giải thích thế giới, không viện đến thần linh","Phân tích sâu sắc cấu trúc nguyên tử","Thống nhất với phép biện chứng khoa học"],a:1,e:"Dù trực quan, nó đúng ở chỗ giải thích thế giới từ chính giới tự nhiên."},
+  {id:18,ch:1,sec:"1.1",clo:2,q:"Khác biệt cốt lõi giữa CNDT chủ quan và CNDT khách quan là gì?",o:["Một bên tin có thế giới vật chất","Một bên coi cảm giác cá nhân có trước, bên kia coi tinh thần khách quan có trước","Một bên ủng hộ khoa học","Một bên theo nhị nguyên"],a:1,e:"Chủ quan dựa vào cảm giác cá nhân; khách quan dựa vào tinh thần tuyệt đối bên ngoài con người."},
+  {id:19,ch:1,sec:"1.1",clo:2,q:"Học thuyết nhị nguyên luận (Descartes) xét đến cùng thuộc lập trường nào?",o:["CNDV chất phác","CNDV biện chứng","Chủ nghĩa duy tâm","Thuyết hoài nghi thuần túy"],a:2,e:"Thừa nhận hai thực thể song song nhưng xét đến cùng vẫn trượt sang CNDT."},
+  {id:20,ch:1,sec:"1.1",clo:2,q:"Hạn chế nổi bật của phương pháp tư duy siêu hình là gì?",o:["Chỉ nhìn thấy cây mà không thấy rừng","Quá linh hoạt trong mọi khái niệm","Tuyệt đối hóa biến đổi về chất","Không chấp nhận thực nghiệm"],a:0,e:"Phương pháp siêu hình cô lập đối tượng, xem xét tĩnh tại một chiều."},
+  {id:21,ch:1,sec:"1.1",clo:2,q:"Vì sao triết học cổ điển Đức là đỉnh cao của phép biện chứng duy tâm?",o:["Xóa bỏ yếu tố tinh thần","Trình bày có hệ thống phép biện chứng nhưng xuất phát từ tinh thần","Dựa hoàn toàn vào vật lý cổ điển","Giải quyết trực tiếp vấn đề vô sản"],a:1,e:"Hegel hệ thống hóa phép biện chứng trên nền tảng ý niệm tuyệt đối."},
+  {id:22,ch:1,sec:"1.1",clo:2,q:"Tại sao triết học Tây Âu Trung cổ trở thành \"nô lệ của thần học\"?",o:["Đóng cửa mọi trường học","Quyền lực Giáo hội bao trùm, triết học kinh viện chỉ chú giải tín điều Kitô giáo","Không có bản dịch Hy Lạp","Phong trào Phục hưng thúc đẩy"],a:1,e:"Tư tưởng Kitô giáo chi phối hoàn toàn đời sống tinh thần Trung cổ."},
+  {id:23,ch:1,sec:"1.2",clo:2,q:"Vì sao CNDV lịch sử là \"thành tựu vĩ đại nhất của tư tưởng khoa học\"?",o:["Thay thế mọi ngành khoa học xã hội","Mở rộng CNDV sang nhận thức xã hội loài người một cách triệt để","Dùng phương pháp thống kê","Bác bỏ vai trò cá nhân"],a:1,e:"Khắc phục triệt để hạn chế duy tâm về lịch sử của CNDV trước Mác."},
+  {id:24,ch:1,sec:"1.2",clo:2,q:"Kế thừa \"hạt nhân hợp lý\" của triết học Hegel có nghĩa là gì?",o:["Lấy nguyên vẹn hệ thống duy tâm","Lột bỏ vỏ thần bí duy tâm để giữ tư tưởng biện chứng về phát triển","Lắp ghép cơ học Hegel với Feuerbach","Loại bỏ phép biện chứng"],a:1,e:"Mác cải tạo tận gốc phép biện chứng Hegel trên nền tảng duy vật."},
+  {id:25,ch:1,sec:"1.2",clo:2,q:"Bản chất cuộc khủng hoảng vật lý cuối TK XIX – đầu TK XX theo Lênin?",o:["Cạn kiệt thực nghiệm","Khủng hoảng thế giới quan và phương pháp luận","Thiếu hụt tài chính","Sụp đổ thuyết tế bào"],a:1,e:"Quan niệm siêu hình về nguyên tử sụp đổ làm nhiều nhà vật lý trượt sang duy tâm."},
+  {id:26,ch:1,sec:"1.2",clo:2,q:"Quan hệ giữa tính đảng và tính khoa học trong triết học Mác – Lênin?",o:["Đối lập loại trừ nhau","Thống nhất hữu cơ với nhau","Tính đảng phủ nhận khoa học","Tách rời tự nhiên và xã hội"],a:1,e:"Càng duy vật biện chứng triệt để càng khoa học và cách mạng."},
+  {id:27,ch:1,sec:"1.2",clo:2,q:"Vai trò của triết học Mác – Lênin đối với các khoa học cụ thể?",o:["Là khoa học của các khoa học","Cơ sở thế giới quan và PPL chung nhất","Chỉ nghiên cứu tinh thần","Kiểm chứng số liệu thực nghiệm"],a:1,e:"Là quan hệ giữa cái chung và cái riêng, không thay thế chuyên ngành."},
+  {id:28,ch:1,sec:"1.2",clo:2,q:"Vì sao khởi nghĩa Lyon, Hiến chương Anh, Silesia Đức quan trọng với sự ra đời triết học Mác?",o:["Chứng minh vô sản thành lực lượng chính trị độc lập cần lý luận soi đường","Xóa bỏ CNTB ngay TK XIX","Do Mác trực tiếp lãnh đạo","Chống khoa học thực nghiệm"],a:0,e:"Thực tiễn cách mạng của giai cấp vô sản là cơ sở xã hội chủ yếu."},
+  // --- CHƯƠNG 1 · CLO3 (8 câu: 29..36) ---
+  {id:29,ch:1,sec:"1.1",clo:3,q:"Tin rằng \"chỉ cần quyết tâm tinh thần là đổi đời không cần điều kiện vật chất\" thuộc lập trường nào?",o:["CNDV biện chứng","CNDT chủ quan / duy ý chí","CNDV chất phác","Thuyết khả tri"],a:1,e:"Tuyệt đối hóa ý chí chủ quan, bất chấp điều kiện vật chất khách quan."},
+  {id:30,ch:1,sec:"1.1",clo:3,q:"Đánh giá sinh viên chỉ qua một lần điểm kém mà bỏ qua cả quá trình là tư duy nào?",o:["Biện chứng","Siêu hình","Khả tri","Nhất nguyên duy vật"],a:1,e:"Nhìn sự vật cô lập, tĩnh tại, phiến diện một chiều."},
+  {id:31,ch:1,sec:"1.1",clo:3,q:"Tự tạo ra hiện tượng tự nhiên từ điều kiện của nó nhằm bác bỏ học thuyết nào?",o:["Nước của Thales","Thuyết Vật tự nó của Kant","Nhất nguyên duy vật","Thực nghiệm cổ điển"],a:1,e:"Thực tiễn biến \"vật tự nó\" thành \"vật cho ta\"."},
+  {id:32,ch:1,sec:"1.1",clo:3,q:"Bác sĩ dùng cả sinh học, bệnh án, tâm lý và thói quen để chẩn đoán là vận dụng tư duy nào?",o:["Siêu hình cơ giới","Tôn giáo","Biện chứng toàn diện","Bất khả tri"],a:2,e:"Xem xét đối tượng trong chỉnh thể các mối liên hệ đa dạng."},
+  {id:33,ch:1,sec:"1.2",clo:3,q:"Giải quyết vấn đề tôn giáo một cách khoa học theo tinh thần Mác – Lênin cần làm gì?",o:["Cấm đoán hành chính","Xóa bỏ nguồn gốc vật chất, bất công xã hội song song tôn trọng tự do tín ngưỡng","Bỏ mặc không giải thích","Đồng nhất tôn giáo với CNDV"],a:1,e:"Phải giải quyết từ gốc vật chất – xã hội chứ không bằng mệnh lệnh ý chí."},
+  {id:34,ch:1,sec:"1.2",clo:3,q:"Kết luận Đại hội VI về LLSX bị kìm hãm cả khi QHSX lạc hậu lẫn vượt xa minh chứng vai trò gì?",o:["Trả lời kỹ thuật từng nhà máy","Cung cấp PPL định hướng chính sách đổi mới","Thay thế kinh tế học","Giữ nguyên mô hình cũ"],a:1,e:"Triết học định hướng phương pháp luận cho đường lối thực tiễn."},
+  {id:35,ch:1,sec:"1.2",clo:3,q:"Áp dụng nguyên văn nguyên lý triết học mà bỏ qua bối cảnh lịch sử – cụ thể mắc bệnh gì?",o:["Thực nghiệm","Giáo điều","Bất khả tri","Duy vật chất phác"],a:1,e:"Tuyệt đối hóa lý luận máy móc rơi vào chủ nghĩa giáo điều."},
+  {id:36,ch:1,sec:"1.2",clo:3,q:"Kỹ sư nói \"làm công nghệ không cần triết học\", nhận định nào phù hợp giáo trình?",o:["Đúng vì kỹ thuật không liên quan","Chưa đúng vì dù tự giác hay không vẫn bị một thứ triết học chi phối","Đúng vì chỉ dành cho chính trị","Chưa đúng vì triết học thay toán lý"],a:1,e:"Mọi nhà khoa học đều bị thế giới quan, PPL nào đó chi phối."},
+  // --- CHƯƠNG 1 · CLO5 (4 câu: 37..40) ---
+  {id:37,ch:1,sec:"1.1",clo:5,q:"Phản biện luận điệu \"Triết học giống tôn giáo nhưng nói phức tạp\"?",o:["Cả hai giống hệt nhau","Tôn giáo dựa vào tín điều; triết học dựa vào lý tính, lôgíc và khái quát thực tại","Triết học chỉ dùng thần thoại","Cả hai phủ nhận khoa học"],a:1,e:"Khác biệt căn bản ở công cụ lý tính, lôgíc so với tín điều mặc khải."},
+  {id:38,ch:1,sec:"1.2",clo:5,q:"Phản biện luận điệu \"Chủ nghĩa Mác là học thuyết đóng kín từ TK XIX\"?",o:["Không được bổ sung chữ nào","Là hệ thống mở, sáng tạo, không ngừng bổ sung từ thực tiễn và khoa học","Chỉ đúng ở châu Âu","Chỉ giữ kinh tế học"],a:1,e:"Lênin khẳng định lý luận Mác là nền móng phải phát triển sáng tạo."},
+  {id:39,ch:1,sec:"1.2",clo:5,q:"Phản biện quan điểm phủ nhận vai trò triết học Mác – Lênin trong toàn cầu hóa?",o:["Chỉ cần thị trường không cần tư tưởng","Đổi mới tư duy lý luận Mác – Lênin là cơ sở xác lập KTTT định hướng XHCN","Toàn cầu hóa xóa hết mâu thuẫn","Tách rời kinh tế khỏi chính trị"],a:1,e:"Giúp giải quyết đúng đắn quan hệ KTTT và định hướng XHCN."},
+  {id:40,ch:1,sec:"1.2",clo:5,q:"Thái độ khoa học tránh cả hai cực \"triết học vạn năng\" và \"triết học vô ích\"?",o:["Kết hợp chặt chẽ triết học với khoa học chuyên ngành và thực tiễn","Coi triết học là vạn năng","Chỉ tin kinh nghiệm cảm tính","Áp đặt hành chính"],a:0,e:"Tránh đồng thời bệnh mò mẫm tùy tiện và bệnh giáo điều."},
+
+  // --- CHƯƠNG 2 · CLO1 (32 câu: 41..72) ---
+  {id:41,ch:2,sec:"2.1",clo:1,q:"Triết gia Hy Lạp cổ đại nào coi khởi nguyên thế giới là \"Apeirôn\"?",o:["Thales","Anaximander","Heraclitus","Anaximenes"],a:1,e:"Anaximander nêu Apeirôn (vật chất vô định, vô hạn)."},
+  {id:42,ch:2,sec:"2.1",clo:1,q:"Hai nhà triết học sáng lập Thuyết Nguyên tử thời cổ đại?",o:["Plato và Aristotle","Leucippus và Democritus","Socrates và Pythagoras","Epicurus và Zenon"],a:1,e:"Leucippus và Democritus cho rằng vật chất cấu tạo từ nguyên tử."},
+  {id:43,ch:2,sec:"2.1",clo:1,q:"Ai phát hiện tia phóng xạ của nguyên tố Urani năm 1896?",o:["Rơnghen","Béccoren","Tômxơn","Kaufman"],a:1,e:"Rơnghen (tia X 1895), Béccoren (phóng xạ 1896), Tômxơn (điện tử 1897)."},
+  {id:44,ch:2,sec:"2.1",clo:1,q:"V.I.Lênin đưa ra định nghĩa vật chất trong tác phẩm nào?",o:["Bút ký triết học","CNDV và chủ nghĩa kinh nghiệm phê phán","Chủ nghĩa đế quốc","Làm gì?"],a:1,e:"Xuất bản năm 1908."},
+  {id:45,ch:2,sec:"2.1",clo:1,q:"Đặc tính duy nhất của vật chất theo định nghĩa của V.I.Lênin?",o:["Có khối lượng cơ học","Thực tại khách quan ngoài ý thức","Quan sát bằng mắt thường","Không thể phân chia"],a:1,e:"Thực tại khách quan tồn tại độc lập với ý thức."},
+  {id:46,ch:2,sec:"2.1",clo:1,q:"Năm hình thức vận động cơ bản xếp từ thấp đến cao theo Ăngghen?",o:["Cơ học, vật lý, hóa học, sinh học, xã hội","Vật lý, cơ học, sinh học, hóa học, xã hội","Cơ học, hóa học, vật lý, tâm lý, xã hội","Hóa học, vật lý, cơ học, sinh học, tư duy"],a:0,e:"Thứ tự: cơ học → vật lý → hóa học → sinh học → xã hội."},
+  {id:47,ch:2,sec:"2.1",clo:1,q:"Tính chất của vận động và đứng im theo CNDVBC?",o:["Vận động tương đối, đứng im tuyệt đối","Cả hai đều tuyệt đối","Vận động tuyệt đối, đứng im tương đối tạm thời","Cả hai đều chủ quan"],a:2,e:"Vận động là tuyệt đối; đứng im là trạng thái ổn định tương đối về chất."},
+  {id:48,ch:2,sec:"2.1",clo:1,q:"Số chiều của không gian và thời gian?",o:["1 KG, 3 TG","3 KG, 1 TG","2 KG, 2 TG","Vô hạn chiều cả hai"],a:1,e:"3 chiều không gian và 1 chiều thời gian."},
+  {id:49,ch:2,sec:"2.1",clo:1,q:"Nguồn gốc tự nhiên của ý thức gồm những yếu tố nào?",o:["Lao động và ngôn ngữ","Bộ óc người và sự phản ánh thế giới khách quan","Tâm lý động vật thuần túy","Tự ý thức và vô thức"],a:1,e:"Là điều kiện cần của sự ra đời ý thức."},
+  {id:50,ch:2,sec:"2.1",clo:1,q:"Ph.Ăngghen gọi yếu tố nào là \"vỏ vật chất\" của tư duy?",o:["Bộ óc người","Ngôn ngữ","Cảm giác","Công cụ lao động"],a:1,e:"Ngôn ngữ mang nội dung tư duy ở dạng vật chất."},
+  {id:51,ch:2,sec:"2.1",clo:1,q:"Trong kết cấu ý thức, nhân tố nào cơ bản và cốt lõi nhất?",o:["Tình cảm","Niềm tin","Tri thức","Ý chí"],a:2,e:"Tri thức là phương thức tồn tại cơ bản nhất của ý thức."},
+  {id:52,ch:2,sec:"2.1",clo:1,q:"Tri thức có sẵn gần thành kỹ năng, hoạt động ngoài kiểm soát trực tiếp là gì?",o:["Tự ý thức","Tiềm thức","Ý chí","Tri thức lý luận"],a:1,e:"Tiềm thức giúp giảm tải cho hoạt động ý thức trực tiếp."},
+  {id:53,ch:2,sec:"2.2",clo:1,q:"Ăngghen chia phép biện chứng thành hai loại hình nào?",o:["Tự phát và tự giác","Biện chứng khách quan và biện chứng chủ quan","Cổ đại và hiện đại","Tự nhiên và tinh thần"],a:1,e:"Biện chứng của thế giới vật chất và biện chứng của tư duy."},
+  {id:54,ch:2,sec:"2.2",clo:1,q:"Hai nguyên lý cơ bản của phép biện chứng duy vật là gì?",o:["VC–YT và CSHT–KTTT","Mối liên hệ phổ biến và sự phát triển","Riêng–Chung và NN–KQ","Lượng–Chất và Phủ định"],a:1,e:"Cấu trúc gồm 2 nguyên lý, 6 cặp phạm trù, 3 quy luật."},
+  {id:55,ch:2,sec:"2.2",clo:1,q:"Ba tính chất cơ bản của mối liên hệ phổ biến?",o:["Chủ quan, cá biệt, tĩnh tại","Khách quan, phổ biến, đa dạng phong phú","Ngẫu nhiên, tạm thời, khép kín","Tất yếu, bất biến, đơn giản"],a:1,e:"Tính khách quan, phổ biến và đa dạng phong phú."},
+  {id:56,ch:2,sec:"2.2",clo:1,q:"Từ nguyên lý mối liên hệ phổ biến rút ra nguyên tắc PPL nào?",o:["Phát triển","Toàn diện","Thực tiễn","Lịch sử"],a:1,e:"MLHPB → nguyên tắc toàn diện."},
+  {id:57,ch:2,sec:"2.2",clo:1,q:"Khuynh hướng và hình thức chung của sự phát triển là gì?",o:["Đường thẳng đều đặn","Vòng tròn khép kín","Đường xoáy ốc, tiến lên, có kế thừa","Đi xuống liên tục"],a:2,e:"Tiến lên theo đường xoáy ốc, quanh co, có kế thừa."},
+  {id:58,ch:2,sec:"2.2",clo:1,q:"Đặc điểm chỉ vốn có ở một sự vật, không lặp lại ở sự vật khác là gì?",o:["Cái chung","Cái riêng","Cái đơn nhất","Bản chất"],a:2,e:"Cái đơn nhất không lặp lại; cái chung lặp lại ở nhiều cái riêng."},
+  {id:59,ch:2,sec:"2.2",clo:1,q:"Tổng thể tất cả các mặt, yếu tố tạo nên sự vật gọi là gì?",o:["Hình thức","Nội dung","Hiện tượng","Hiện thực"],a:1,e:"Nội dung là tổng thể các mặt, yếu tố cấu thành sự vật."},
+  {id:60,ch:2,sec:"2.2",clo:1,q:"Khả năng bị quy định bởi những thuộc tính tất nhiên gọi là gì?",o:["Khả năng hình thức","Khả năng thực","Khả năng trừu tượng","Khả năng ngẫu nhiên"],a:1,e:"Khả năng thực gắn với cái tất nhiên; hình thức gắn với ngẫu nhiên."},
+  {id:61,ch:2,sec:"2.2",clo:1,q:"Khoảng giới hạn lượng đổi chưa làm đổi căn bản chất gọi là gì?",o:["Điểm nút","Bước nhảy","Độ","Chất mới"],a:2,e:"Độ là khoảng giới hạn tồn tại ổn định tương đối về chất."},
+  {id:62,ch:2,sec:"2.2",clo:1,q:"Quy luật lượng – chất chỉ ra phương diện nào của phát triển?",o:["Nguồn gốc, động lực","Cách thức (cơ chế)","Khuynh hướng","Hình thái kinh tế"],a:1,e:"Lượng–chất: cách thức; Mâu thuẫn: động lực; Phủ định: khuynh hướng."},
+  {id:63,ch:2,sec:"2.2",clo:1,q:"Quy luật nào là \"hạt nhân\" của phép biện chứng duy vật?",o:["Lượng – chất","Thống nhất và đấu tranh của các mặt đối lập","Phủ định của phủ định","Quy luật giá trị"],a:1,e:"V.I.Lênin xác định quy luật mâu thuẫn là hạt nhân."},
+  {id:64,ch:2,sec:"2.2",clo:1,q:"Hai đặc trưng cơ bản của phủ định biện chứng?",o:["Chủ quan và xóa sạch","Khách quan và kế thừa","Tuyệt đối và tĩnh tại","Ngẫu nhiên và chu kỳ"],a:1,e:"Tự phủ định (khách quan) và giữ chọn lọc cái tích cực (kế thừa)."},
+  {id:65,ch:2,sec:"2.2",clo:1,q:"Quy luật phủ định của phủ định khái quát điều gì?",o:["Nguồn gốc bên trong","Cách thức tích lũy lượng","Khuynh hướng đường xoáy ốc","Sự đứng im tương đối"],a:2,e:"Sau chu kỳ phủ định, sự vật dường như quay lại nhưng cao hơn."},
+  {id:66,ch:2,sec:"2.2",clo:1,q:"V.I.Lênin coi phạm trù nào cùng cấp độ với \"bản chất\" và \"quy luật\"?",o:["Cái đơn nhất","Cái phổ biến","Cái ngẫu nhiên","Hình thức"],a:1,e:"Quy luật, bản chất và cái phổ biến cùng cấp độ sâu."},
+  {id:67,ch:2,sec:"2.3",clo:1,q:"Hình thức cơ bản, quyết định nhất của hoạt động thực tiễn?",o:["Chính trị – xã hội","Sản xuất vật chất","Thực nghiệm khoa học","Nghệ thuật"],a:1,e:"Sản xuất vật chất là tiền đề của mọi hình thức thực tiễn khác."},
+  {id:68,ch:2,sec:"2.3",clo:1,q:"Ba hình thức cơ bản của giai đoạn nhận thức cảm tính?",o:["Khái niệm, phán đoán, suy lý","Cảm giác, tri giác, biểu tượng","Tự ý thức, tiềm thức, vô thức","Quan sát, thí nghiệm, tổng kết"],a:1,e:"Cảm giác → tri giác → biểu tượng."},
+  {id:69,ch:2,sec:"2.3",clo:1,q:"Ba hình thức cơ bản của giai đoạn nhận thức lý tính?",o:["Cảm giác, tri giác, biểu tượng","Khái niệm, phán đoán, suy lý","Giả thuyết, luận chứng, thực nghiệm","Phân tích, tưởng tượng, trực giác"],a:1,e:"Khái niệm → phán đoán → suy lý."},
+  {id:70,ch:2,sec:"2.3",clo:1,q:"Tiêu chuẩn khách quan duy nhất để kiểm tra chân lý là gì?",o:["Số đông thừa nhận","Thực tiễn","Lôgíc nội tại","Uy tín bác học"],a:1,e:"Thực tiễn là tiêu chuẩn duy nhất của chân lý."},
+  {id:71,ch:2,sec:"2.3",clo:1,q:"Chân lý theo quan niệm Mác – Lênin là gì?",o:["Tri thức có ích cho cá nhân","Tri thức phù hợp hiện thực khách quan và được thực tiễn kiểm nghiệm","Ý kiến nhà nước","Tín điều bất biến"],a:1,e:"Đảm bảo cả phù hợp khách quan lẫn kiểm nghiệm thực tiễn."},
+  {id:72,ch:2,sec:"2.3",clo:1,q:"Thuộc tính cho thấy chân lý luôn gắn với hoàn cảnh không gian, thời gian xác định?",o:["Tính siêu hình","Tính cụ thể của chân lý","Tính chủ quan","Tính ngẫu nhiên"],a:1,e:"Không có chân lý trừu tượng; chân lý bao giờ cũng cụ thể."},
+  // --- CHƯƠNG 2 · CLO2 (24 câu: 73..96) ---
+  {id:73,ch:2,sec:"2.1",clo:2,q:"Vì sao không thể định nghĩa vật chất theo cách quy vào khái niệm rộng hơn?",o:["Chỉ có ở tự nhiên","Vì vật chất là phạm trù rộng nhất đến cùng cực","Giác quan không thấy","Chưa có thật"],a:1,e:"Lênin định nghĩa bằng cách đối lập với ý thức trên bình diện nhận thức luận."},
+  {id:74,ch:2,sec:"2.1",clo:2,q:"Thuyết tương đối Einstein bác bỏ quan niệm KG–TG của Newton ở điểm nào?",o:["KG–TG chỉ là cảm giác","KG–TG khả biến, gắn chặt tốc độ, khối lượng, trường hấp dẫn","Có KG rỗng thuần túy","Thời gian quay ngược tùy ý"],a:1,e:"KG–TG thống nhất với vật chất vận động."},
+  {id:75,ch:2,sec:"2.1",clo:2,q:"Sai lầm của chủ nghĩa cơ giới và Đácuyn xã hội về vận động?",o:["Phủ nhận vật lý","Quy hình thức vận động cao về hình thức vận động thấp","Không thừa nhận cơ học","Tuyệt đối hóa đứng im"],a:1,e:"Hình thức cao bao hàm nhưng khác chất với hình thức thấp."},
+  {id:76,ch:2,sec:"2.1",clo:2,q:"\"Óc tiết ra ý thức như gan tiết ra mật\" mắc sai lầm gì?",o:["Duy tâm chủ quan","Đồng nhất ý thức với vật chất (CNDV tầm thường)","Bất khả tri","Biện chứng tự phát"],a:1,e:"Bỏ qua bản chất xã hội của ý thức."},
+  {id:77,ch:2,sec:"2.1",clo:2,q:"Vì sao tâm lý động vật bậc cao chưa phải là ý thức?",o:["Không có não","Là phản ánh bản năng, thiếu lao động và ngôn ngữ xã hội","Không có phản xạ","Không có ký ức"],a:1,e:"Ý thức chỉ có ở người trong thực tiễn xã hội."},
+  {id:78,ch:2,sec:"2.1",clo:2,q:"Ý nghĩa câu \"Vật chất là thực tại khách quan, ý thức là hình ảnh chủ quan\"?",o:["Đều hoàn toàn chủ quan","Nội dung phản ánh là khách quan, hình thức phản ánh là chủ quan","Nội dung chủ quan, hình thức khách quan","Đồng nhất tuyệt đối"],a:1,e:"Qua lăng kính tri thức, tâm lý của từng chủ thể."},
+  {id:79,ch:2,sec:"2.1",clo:2,q:"Vì sao AI hiện đại vẫn không có ý thức như con người?",o:["Tính toán chậm hơn","Là quá trình vật lý do người lập trình, không có bản chất xã hội","Không dùng điện","Không lưu dữ liệu"],a:1,e:"AI chỉ mô phỏng thao tác tư duy."},
+  {id:80,ch:2,sec:"2.1",clo:2,q:"Sự đối lập giữa vật chất và ý thức có ý nghĩa tuyệt đối trong phạm vi nào?",o:["Mọi tình huống","Chỉ trong vấn đề nhận thức luận cơ bản: cái nào có trước","Tâm lý cá nhân","Công nghệ thông tin"],a:1,e:"Ngoài phạm vi đó, sự đối lập mang tính tương đối."},
+  {id:81,ch:2,sec:"2.2",clo:2,q:"Câu \"Bất cứ cái riêng nào cũng thông qua hàng nghìn sự chuyển hóa liên hệ cái riêng khác\" nói lên điều gì?",o:["Cái chung độc lập ngoài cái riêng","Các sự vật không cô lập mà gắn bó phổ biến qua cái chung","Cái đơn nhất bất biến","Chỉ cái chung có thật"],a:1,e:"Mối liên hệ hữu cơ giữa riêng – chung – đơn nhất."},
+  {id:82,ch:2,sec:"2.2",clo:2,q:"Khác biệt giữa Duy thực và Duy danh về cái riêng – cái chung?",o:["Duy thực coi cái chung độc lập; duy danh phủ nhận cái chung thực tại","Cả hai đồng nhất","Duy thực phủ nhận cái chung","Duy danh coi cái chung có trước"],a:0,e:"CNDVBC khắc phục cả hai thái cực."},
+  {id:83,ch:2,sec:"2.2",clo:2,q:"Quan hệ nhân quả khác sự kế tiếp thuần túy về thời gian ở điểm nào?",o:["Nguyên nhân đến sau","Nguyên nhân vừa có trước vừa sản sinh ra biến đổi ở kết quả","Kết quả ngoài tự nhiên","Không khác biệt"],a:1,e:"Tránh ngụy biện post hoc."},
+  {id:84,ch:2,sec:"2.2",clo:2,q:"\"Tất nhiên vạch đường đi cho mình thông qua vô số ngẫu nhiên\" nghĩa là gì?",o:["Là một","Do ngẫu nhiên quyết định","Bản chất tất yếu bộc lộ qua các biểu hiện ngẫu nhiên","Ngẫu nhiên vô ích"],a:2,e:"Ngẫu nhiên làm tiến trình nhanh hoặc chậm."},
+  {id:85,ch:2,sec:"2.2",clo:2,q:"Mác viết \"Nếu hiện tượng đồng nhất bản chất thì mọi khoa học đều thừa\" vì sao?",o:["Không có liên hệ","Hiện tượng thường cải biến, xuyên tạc bản chất nên cần khoa học đi sâu","Không thể biết bản chất","Chỉ cần mô tả bề ngoài"],a:1,e:"Không đồng nhất bề ngoài với bản chất bên trong."},
+  {id:86,ch:2,sec:"2.2",clo:2,q:"Khi nội dung mới vượt giới hạn hình thức cũ thì điều gì xảy ra?",o:["Hình thức cũ thúc đẩy","Hình thức cũ kìm hãm và sẽ bị thay bằng hình thức mới","Nội dung quay lại","Tách rời vĩnh viễn"],a:1,e:"Nội dung quyết định hình thức."},
+  {id:87,ch:2,sec:"2.2",clo:2,q:"Khác biệt căn bản giữa siêu hình và biện chứng về sự phát triển?",o:["Siêu hình chỉ tăng/giảm lượng do ngoại lực; biện chứng đổi chất do mâu thuẫn nội tại","Siêu hình đề cao bước nhảy","Biện chứng phủ nhận lượng","Không khác biệt"],a:0,e:"Đối lập quan niệm \"chết cứng\" và \"sinh động\"."},
+  {id:88,ch:2,sec:"2.2",clo:2,q:"Khác biệt giữa \"tiến hóa\" và \"tiến bộ\"?",o:["Tiến hóa từ từ thích ứng; tiến bộ nhấn mạnh giá trị tích cực hoàn thiện hơn","Tiến hóa chỉ cho xã hội","Hoàn toàn đồng nghĩa","Tiến bộ luôn bạo lực"],a:0,e:"Tiến bộ có thể lượng hóa tiêu chí tích cực."},
+  {id:89,ch:2,sec:"2.2",clo:2,q:"Vì sao thay đổi lượng phải đạt \"điểm nút\" mới có \"bước nhảy\"?",o:["Không liên quan","Vì trong phạm vi độ, lượng đổi chưa phá vỡ chất cũ","Ngẫu nhiên bất kỳ","Chất đổi trước lượng"],a:1,e:"Tích lũy đủ lượng đến điểm nút mới đổi chất."},
+  {id:90,ch:2,sec:"2.2",clo:2,q:"Vì sao thống nhất của các mặt đối lập là tương đối, đấu tranh là tuyệt đối?",o:["Thống nhất vĩnh viễn","Thống nhất giữ ổn định tạm thời; đấu tranh thường xuyên tạo động lực vận động","Chỉ ở CNTB","Không chuyển hóa"],a:1,e:"Đấu tranh là nguồn gốc tuyệt đối của tự vận động."},
+  {id:91,ch:2,sec:"2.2",clo:2,q:"Khác nhau giữa phủ định siêu hình và phủ định biện chứng?",o:["Siêu hình xóa sạch do ngoại lực; biện chứng tự phủ định có kế thừa","Siêu hình tiến bộ hơn","Biện chứng chỉ 1 lần","Không gạt bỏ cái lỗi thời"],a:0,e:"Kế thừa có chọn lọc cái tích cực."},
+  {id:92,ch:2,sec:"2.3",clo:2,q:"Quan hệ biện chứng giữa nhận thức cảm tính và lý tính?",o:["Tách rời nhau","Cảm tính cung cấp chất liệu; lý tính khái quát bản chất và quay lại định hướng","Lý tính có trước","Chỉ cần cảm tính"],a:1,e:"Thống nhất trong quá trình nhận thức."},
+  {id:93,ch:2,sec:"2.3",clo:2,q:"Quan hệ giữa chân lý tương đối và chân lý tuyệt đối?",o:["Loại trừ nhau","Chân lý tuyệt đối là tổng số vô hạn các chân lý tương đối","Tương đối là sai lầm","Đạt ngay từ đầu"],a:1,e:"Nhận thức tiến dần đến chân lý tuyệt đối."},
+  {id:94,ch:2,sec:"2.3",clo:2,q:"Vì sao thực tiễn là tiêu chuẩn vừa tuyệt đối vừa tương đối?",o:["Không đáng tin","Tuyệt đối vì duy nhất kiểm nghiệm khách quan; tương đối vì giới hạn lịch sử","Tùy cảm xúc","Lý luận tự kiểm nghiệm"],a:1,e:"Thực tiễn luôn vận động phát triển."},
+  {id:95,ch:2,sec:"2.3",clo:2,q:"Sai lầm của chủ nghĩa duy cảm và duy lý phiến diện?",o:["Duy cảm tuyệt đối hóa cảm tính; duy lý tuyệt đối hóa lý tính","Cả hai đề cao thực tiễn","Duy cảm tin toán học","Duy lý tin giác quan"],a:0,e:"CNDVBC thống nhất cả hai trên cơ sở thực tiễn."},
+  {id:96,ch:2,sec:"2.3",clo:2,q:"Vì sao biểu tượng là khâu trung gian chuyển từ cảm tính lên lý tính?",o:["Đã là quy luật","Tái hiện hình ảnh sự vật khi không còn tác động trực tiếp, có tính khái quát bước đầu","Không từ giác quan","Giống hệt suy lý"],a:1,e:"Tạo cầu nối hình thành khái niệm."},
+  // --- CHƯƠNG 2 · CLO3 (16 câu: 97..112) ---
+  {id:97,ch:2,sec:"2.1",clo:3,q:"Doanh nghiệp đặt mục tiêu doanh thu gấp 10 lần khi vốn cạn, máy hỏng vi phạm nguyên tắc nào?",o:["Lịch sử","Tôn trọng tính khách quan","Phát triển","Thực nghiệm"],a:1,e:"Phải xuất phát từ điều kiện vật chất thực tế."},
+  {id:98,ch:2,sec:"2.1",clo:3,q:"Cửa hàng ngồi chờ khách không chịu chuyển đổi số mắc lỗi gì?",o:["Duy ý chí","Thụ động, ỷ lại, bảo thủ trì trệ","Duy tâm khách quan","Bất khả tri"],a:1,e:"Không phát huy tính năng động chủ quan."},
+  {id:99,ch:2,sec:"2.1",clo:3,q:"Để hình thành ý thức nghề nghiệp bền vững, nhà trường cần rèn thêm yếu tố nào?",o:["Chỉ kỹ năng vô thức","Gắn tri thức với tình cảm, trải nghiệm thực tiễn tạo niềm tin và ý chí","Chỉ phản xạ","Tuyệt đối hóa AI"],a:1,e:"Tri thức hòa quyện tình cảm và thực tiễn."},
+  {id:100,ch:2,sec:"2.1",clo:3,q:"Bác sĩ hiểu tổn thương não ảnh hưởng ghi nhớ vận dụng luận điểm nào?",o:["Từ thế giới ý niệm","Ý thức là chức năng của bộ óc người","Độc lập không cần não","Tự sinh không cần thực tiễn"],a:1,e:"Bộ óc là khí quan vật chất của ý thức."},
+  {id:101,ch:2,sec:"2.1",clo:3,q:"Quy hoạch đô thị tính cả diện tích (3D) lẫn tiến độ 20 năm quán triệt nguyên tắc nào?",o:["Ngẫu nhiên","Thống nhất không gian – thời gian và lịch sử cụ thể","Siêu hình","Nhị nguyên"],a:1,e:"Vật chất vận động trong không gian, thời gian."},
+  {id:102,ch:2,sec:"2.1",clo:3,q:"Ứng xử đúng với AI theo quan điểm Mác – Lênin?",o:["Giao quyền đạo đức cho AI","Xem AI là công cụ hỗ trợ, con người vẫn là chủ thể kiểm chứng","Cấm hoàn toàn AI","Tin AI có linh hồn"],a:1,e:"AI phục vụ thực tiễn sáng tạo của con người."},
+  {id:103,ch:2,sec:"2.2",clo:3,q:"Sao chép nguyên xi mô hình trồng thanh long sang tỉnh khác khí hậu vi phạm cặp phạm trù nào?",o:["Bản chất – hiện tượng","Cái riêng – cái chung","Nội dung – hình thức","Nguyên nhân – kết quả"],a:1,e:"Phải cá biệt hóa cái chung khi áp dụng vào cái riêng."},
+  {id:104,ch:2,sec:"2.2",clo:3,q:"Đổi mới phương pháp dạy thay vì chỉ phạt điểm danh là vận dụng nguyên tắc nào?",o:["Ưu tiên nguyên nhân chủ yếu bên trong","Chỉ dựa ngẫu nhiên","Đặt hình thức trên nội dung","Phủ định sạch trơn"],a:0,e:"Giải quyết tận gốc từ nguyên nhân bên trong."},
+  {id:105,ch:2,sec:"2.2",clo:3,q:"Lập kế hoạch theo thị trường nhưng vẫn lập quỹ dự phòng rủi ro dựa vào cặp phạm trù nào?",o:["Tất nhiên và ngẫu nhiên","Riêng và chung","Nội dung và hình thức","Bản chất và hiện tượng"],a:0,e:"Dựa vào tất nhiên, dự phòng ngẫu nhiên."},
+  {id:106,ch:2,sec:"2.2",clo:3,q:"Sản phẩm ngon nhưng bao bì kém khó bán, xử lý đúng theo phép biện chứng?",o:["Giữ nguyên bao bì","Đổi mới bao bì (hình thức) để thúc đẩy chất lượng (nội dung)","Bỏ chất lượng","Bỏ mặc cả hai"],a:1,e:"Hình thức phù hợp thúc đẩy nội dung."},
+  {id:107,ch:2,sec:"2.2",clo:3,q:"Chỉ học dồn đêm trước thi nhưng muốn điểm xuất sắc vi phạm quy luật nào?",o:["Lượng – chất (nóng vội, thiếu tích lũy lượng)","Mâu thuẫn","Phủ định","Toàn diện"],a:0,e:"Bỏ qua tích lũy lượng trong độ (bệnh tả khuynh)."},
+  {id:108,ch:2,sec:"2.2",clo:3,q:"Chuyển đổi số kế thừa dữ liệu tốt cũ và nâng cấp lên mây thể hiện đặc trưng nào?",o:["Phủ định siêu hình","Tính kế thừa của phủ định biện chứng","Tính bất biến","Chiết trung"],a:1,e:"Kế thừa chọn lọc cái tích cực."},
+  {id:109,ch:2,sec:"2.2",clo:3,q:"Tranh luận cố ý đánh tráo chi tiết phụ thành mâu thuẫn chính mắc lỗi gì?",o:["Bảo thủ","Thuật ngụy biện","Bất khả tri","Duy vật chất phác"],a:1,e:"Đối lập với nguyên tắc toàn diện."},
+  {id:110,ch:2,sec:"2.3",clo:3,q:"Học xong thuật toán tự lập trình chạy thử sửa lỗi thể hiện vai trò gì của thực tiễn?",o:["Tách rời lý luận","Mục đích và tiêu chuẩn kiểm nghiệm chân lý","Cảm tính thuần túy","Phủ nhận lý thuyết"],a:1,e:"Thực tế kiểm chứng lý thuyết."},
+  {id:111,ch:2,sec:"2.3",clo:3,q:"\"Đi một ngày đàng, học một sàng khôn\" nhấn mạnh yếu tố nào?",o:["Chỉ đọc sách","Vai trò của thực tiễn và tích lũy kinh nghiệm","Trực giác bẩm sinh","Chân lý bất biến"],a:1,e:"Va chạm thực tế mở rộng nhận thức."},
+  {id:112,ch:2,sec:"2.3",clo:3,q:"Phác đồ y khoa cập nhật khi có dữ liệu lâm sàng mới minh chứng tính chất nào của chân lý?",o:["Giả dối","Tương đối và cụ thể","Chủ quan tuyệt đối","Bất khả tri"],a:1,e:"Chân lý gắn với điều kiện lịch sử cụ thể."},
+  // --- CHƯƠNG 2 · CLO5 (8 câu: 113..120) ---
+  {id:113,ch:2,sec:"2.1",clo:5,q:"Phản biện luận điệu \"Phát hiện phản hạt, năng lượng nghĩa là vật chất biến mất\"?",o:["Đúng","Sai, đánh đồng vật chất với vật thể cổ điển; phản hạt vẫn tồn tại khách quan","Không biết","Định nghĩa Lênin lỗi thời"],a:1,e:"Giới hạn nhận thức cũ bị vượt qua chứ không phải vật chất mất đi."},
+  {id:114,ch:2,sec:"2.1",clo:5,q:"Phản biện quan điểm \"Tăng trưởng cao chỉ cần ý chí, không cần vốn công nghệ\"?",o:["Ủng hộ ý chí","Phải kết hợp ý chí sáng tạo với tôn trọng quy luật khách quan và nguồn lực","Ngồi chờ đủ 100%","Phủ nhận lãnh đạo"],a:1,e:"Tránh cả duy ý chí lẫn thụ động."},
+  {id:115,ch:2,sec:"2.1",clo:5,q:"Phản biện \"AI sắp thay thế hoàn toàn ý thức và nhân tính con người\"?",o:["AI có linh hồn","Con người là thực thể xã hội sáng tạo; AI vẫn là công cụ cần định hướng nhân văn","Bỏ hết máy tính","Ý thức là thuật toán"],a:1,e:"Ý thức mang bản chất xã hội."},
+  {id:116,ch:2,sec:"2.2",clo:5,q:"Phản biện \"Kinh tế xanh là phủ định sạch trơn công nghiệp truyền thống\"?",o:["Đúng","Kế thừa biện chứng: bỏ công nghệ ô nhiễm, cải tạo hạ tầng còn hữu ích","Giữ nguyên ô nhiễm","Đi ngược quy luật"],a:1,e:"Phủ định biện chứng không phá hủy sạch trơn."},
+  {id:117,ch:2,sec:"2.2",clo:5,q:"Phản biện \"Đánh giá cải cách hành chính chỉ qua vài vụ việc trên mạng\"?",o:["Nguyên tắc toàn diện kết hợp bản chất – hiện tượng","Tin hoàn toàn mạng","Bỏ qua tiêu cực","Bất khả tri"],a:0,e:"Phải nhìn bao quát chỉnh thể."},
+  {id:118,ch:2,sec:"2.2",clo:5,q:"Phản biện \"Phát triển chỉ là bước tiến thẳng tắp không khủng hoảng\"?",o:["Đúng","Phát triển theo đường xoáy ốc, quanh co, có thể thụt lùi tương đối","Khủng hoảng là hết phát triển","Phủ nhận đi lên"],a:1,e:"Nguyên lý phát triển và phủ định của phủ định."},
+  {id:119,ch:2,sec:"2.3",clo:5,q:"Phản biện \"KTTT định hướng XHCN sai vì không có sẵn trong sách TK XIX\"?",o:["Sách không viết thì sai","Lý luận là hệ thống mở; thực tiễn Việt Nam kiểm nghiệm và bổ sung sáng tạo","Thực tiễn theo sách máy móc","Bỏ nền tảng lý luận"],a:1,e:"Thực tiễn là tiêu chuẩn chân lý."},
+  {id:120,ch:2,sec:"2.3",clo:5,q:"Phản biện \"Mỗi người có chân lý riêng tùy thích (tương đối chủ nghĩa)\"?",o:["Đúng","Chân lý có tính khách quan độc lập với ý thức cá nhân","Đa số bình chọn","Sáng tạo tùy tiện"],a:1,e:"Phân biệt tính tương đối với tương đối chủ nghĩa."},
+
+  // --- CHƯƠNG 3 · CLO1 (32 câu: 121..152) ---
+  {id:121,ch:3,sec:"3.1",clo:1,q:"Hoạt động nền tảng trực tiếp quyết định sự tồn tại của xã hội loài người?",o:["Tôn giáo","Sản xuất vật chất","Giải trí","Tranh luận"],a:1,e:"Sản xuất vật chất là hành vi lịch sử đầu tiên."},
+  {id:122,ch:3,sec:"3.1",clo:1,q:"Phương thức sản xuất là sự thống nhất giữa hai mặt nào?",o:["CSHT và KTTT","Lực lượng sản xuất và quan hệ sản xuất","TTXH và YTXH","Nhà nước và pháp luật"],a:1,e:"PTSX = LLSX + QHSX."},
+  {id:123,ch:3,sec:"3.1",clo:1,q:"Trong lực lượng sản xuất, yếu tố giữ vai trò hàng đầu và quyết định nhất?",o:["Công cụ tự động","Người lao động","Đối tượng tự nhiên","Khoáng sản"],a:1,e:"Người lao động là chủ thể sáng tạo và vận hành TLSX."},
+  {id:124,ch:3,sec:"3.1",clo:1,q:"Quan hệ quyết định nhất trong ba mặt của quan hệ sản xuất?",o:["Tổ chức quản lý","Sở hữu tư liệu sản xuất","Phân phối sản phẩm","Giao tiếp gia đình"],a:1,e:"Sở hữu TLSX quyết định quản lý và phân phối."},
+  {id:125,ch:3,sec:"3.1",clo:1,q:"Quy luật cơ bản nhất chi phối sự vận động lịch sử xã hội loài người?",o:["Đấu tranh tôn giáo","QHSX phù hợp trình độ LLSX","Cạnh tranh tự do","Nhân khẩu học"],a:1,e:"Quy luật gốc chi phối mọi quy luật xã hội khác."},
+  {id:126,ch:3,sec:"3.1",clo:1,q:"\"Cơ sở hạ tầng\" trong triết học Mác – Lênin dùng để chỉ gì?",o:["Đường sá, cầu cống","Toàn bộ những QHSX hợp thành cơ cấu kinh tế xã hội","Thiết chế nhà nước","Trường học, bệnh viện"],a:1,e:"Tổng thể các QHSX của một xã hội nhất định."},
+  {id:127,ch:3,sec:"3.1",clo:1,q:"Thiết chế nào trong KTTT tác động mạnh mẽ nhất tới CSHT?",o:["Đạo đức","Nhà nước","Nghệ thuật","Văn học dân gian"],a:1,e:"Nhà nước nắm quyền lực công cộng và cưỡng chế."},
+  {id:128,ch:3,sec:"3.1",clo:1,q:"Hình thái kinh tế – xã hội bao gồm ba yếu tố cơ bản nào?",o:["LLSX, QHSX, KTTT","Dân số, khí hậu, lãnh thổ","Đảng, nhà nước, quân đội","Triết học, khoa học, tôn giáo"],a:0,e:"Ba yếu tố cấu thành HT KT–XH."},
+  {id:129,ch:3,sec:"3.1",clo:1,q:"Ba loại hình QHSX thường tồn tại trong CSHT của xã hội có giai cấp?",o:["Thống trị, tàn dư và mầm mống","Tự nhiên, tâm lý, tôn giáo","Trong nước, ngoài nước, hỗn hợp","Duy nhất 1 loại"],a:0,e:"Trong đó QHSX thống trị giữ vai trò đặc trưng."},
+  {id:130,ch:3,sec:"3.2",clo:1,q:"Lênin đưa ra định nghĩa hoàn chỉnh về giai cấp trong tác phẩm nào?",o:["Nhà nước và cách mạng","Sáng kiến vĩ đại","Bệnh ấu trĩ tả khuynh","Làm gì?"],a:1,e:"Tác phẩm Sáng kiến vĩ đại (1919)."},
+  {id:131,ch:3,sec:"3.2",clo:1,q:"Khác nhau cơ bản nhất giữa các giai cấp theo Lênin?",o:["Màu da, học vấn","Địa vị trong hệ thống sản xuất (quan hệ với TLSX)","Độ tuổi, giới tính","Nơi cư trú"],a:1,e:"Quan hệ đối với TLSX là đặc trưng bao trùm."},
+  {id:132,ch:3,sec:"3.2",clo:1,q:"Nguyên nhân trực tiếp dẫn đến sự ra đời của giai cấp?",o:["Nghệ thuật phát triển","Chế độ tư hữu về TLSX","Gia tăng dân số","Chiến tranh sắc tộc"],a:1,e:"Sâu xa là LLSX; trực tiếp là tư hữu TLSX."},
+  {id:133,ch:3,sec:"3.2",clo:1,q:"Hình thức cộng đồng người ổn định trước dân tộc ở phương Tây?",o:["Thị tộc – Bộ lạc","Bộ tộc","Nhóm nghề nghiệp","Tổ chức tôn giáo"],a:1,e:"Thị tộc → bộ lạc → bộ tộc → dân tộc."},
+  {id:134,ch:3,sec:"3.2",clo:1,q:"Đặc trưng kinh tế cốt lõi của một dân tộc hiện đại?",o:["Tiền tệ cổ đại","Sinh hoạt kinh tế thống nhất (thị trường dân tộc)","1 mặt hàng duy nhất","Sống du mục"],a:1,e:"Thị trường và sinh hoạt kinh tế thống nhất."},
+  {id:135,ch:3,sec:"3.2",clo:1,q:"Ba hình thức đấu tranh cơ bản của giai cấp vô sản trước khi giành chính quyền?",o:["Ngoại giao, văn hóa, thể thao","Kinh tế, chính trị, tư tưởng","Tự phát, tự giác, hòa bình","Tôn giáo, đạo đức, khoa học"],a:1,e:"Đấu tranh chính trị giữ vai trò quyết định nhất."},
+  {id:136,ch:3,sec:"3.3",clo:1,q:"Nguyên nhân trực tiếp dẫn tới sự ra đời của nhà nước?",o:["Quản lý thủy lợi","Mâu thuẫn giai cấp không thể điều hòa được","Thỏa thuận thị tộc","Phát triển chữ viết"],a:1,e:"Sản phẩm của mâu thuẫn giai cấp không thể điều hòa."},
+  {id:137,ch:3,sec:"3.3",clo:1,q:"Bản chất giai cấp của nhà nước theo chủ nghĩa Mác – Lênin?",o:["Cơ quan trung lập","Công cụ chuyên chính của giai cấp thống trị về kinh tế","Hội đồng từ thiện","Bảo vệ riêng tôn giáo"],a:1,e:"Phục vụ lợi ích giai cấp thống trị."},
+  {id:138,ch:3,sec:"3.3",clo:1,q:"Hai chức năng cơ bản nhất của nhà nước là gì?",o:["Văn hóa và thể thao","Thống trị chính trị và xã hội","Tôn giáo và khoa học","Sản xuất và thương mại"],a:1,e:"Thống trị chính trị và chức năng xã hội."},
+  {id:139,ch:3,sec:"3.3",clo:1,q:"Bốn kiểu nhà nước trong lịch sử theo trình tự tiến hóa?",o:["Phong kiến, chủ nô, tư sản, XHCN","Chủ nô, phong kiến, tư sản, vô sản (XHCN)","Quân chủ, cộng hòa, dân chủ, liên bang","Thị tộc, bộ lạc, bộ tộc, dân tộc"],a:1,e:"Phân biệt \"kiểu\" với \"hình thức\" nhà nước."},
+  {id:140,ch:3,sec:"3.3",clo:1,q:"Vấn đề cơ bản của mọi cuộc cách mạng xã hội là gì?",o:["Đổi ngôn ngữ","Vấn đề chính quyền nhà nước","Đổi phong tục","Tăng dân số"],a:1,e:"Giành chính quyền về tay giai cấp tiến bộ."},
+  {id:141,ch:3,sec:"3.3",clo:1,q:"Ba dấu hiệu khách quan của \"tình thế cách mạng\" theo Lênin?",o:["Thống trị không thể như cũ, quần chúng khốn cùng và tích cực nâng cao","Kinh tế tăng nhanh","Viện trợ nước ngoài","Báo chí tự do"],a:0,e:"Điều kiện khách quan chín muồi của CMXH."},
+  {id:142,ch:3,sec:"3.4",clo:1,q:"Ba yếu tố cơ bản của tồn tại xã hội là gì?",o:["Chính trị, pháp quyền, đạo đức","PTSX vật chất, điều kiện tự nhiên – địa lý, dân số","Khoa học, tôn giáo, nghệ thuật","Giai cấp, nhà nước, dân tộc"],a:1,e:"PTSX vật chất quyết định nhất."},
+  {id:143,ch:3,sec:"3.4",clo:1,q:"Theo trình độ phản ánh, ý thức xã hội chia thành hai cấp độ nào?",o:["Cá nhân và tập thể","Tâm lý xã hội và hệ tư tưởng xã hội","Chính trị và đạo đức","Tiềm thức và vô thức"],a:1,e:"Trực tiếp thông thường vs lý luận có hệ thống."},
+  {id:144,ch:3,sec:"3.4",clo:1,q:"Hình thái YTXH nào phản ánh trực tiếp nhất quan hệ kinh tế?",o:["Thẩm mỹ","Tôn giáo","Chính trị (và pháp quyền)","Tâm lý thông thường"],a:2,e:"Gắn trực tiếp lợi ích giai cấp và quyền lực nhà nước."},
+  {id:145,ch:3,sec:"3.4",clo:1,q:"Hình thái YTXH có đặc trưng \"phản ánh hư ảo hiện thực khách quan\"?",o:["Khoa học","Tôn giáo","Chính trị","Pháp quyền"],a:1,e:"Phản ánh hư ảo các lực lượng chi phối con người."},
+  {id:146,ch:3,sec:"3.4",clo:1,q:"Hình thái YTXH nào điều chỉnh hành vi bằng chuẩn mực thiện – ác?",o:["Khoa học","Đạo đức","Pháp quyền","Công nghiệp"],a:1,e:"Thông qua dư luận xã hội và lương tâm."},
+  {id:147,ch:3,sec:"3.4",clo:1,q:"Đặc điểm KHÔNG thuộc tính độc lập tương đối của ý thức xã hội?",o:["Thường lạc hậu hơn TTXH","Có thể vượt trước TTXH","Hoàn toàn quyết định và sinh ra TTXH","Có tính kế thừa"],a:2,e:"YTXH chỉ tác động ngược trở lại TTXH."},
+  {id:148,ch:3,sec:"3.5",clo:1,q:"Theo triết học Mác – Lênin, con người là sự thống nhất giữa hai mặt nào?",o:["Linh hồn và thể xác","Mặt sinh học và mặt xã hội","Cá nhân và siêu nhiên","Vật lý và thần học"],a:1,e:"Mặt xã hội quy định bản chất người."},
+  {id:149,ch:3,sec:"3.5",clo:1,q:"Luận điểm \"bản chất con người là tổng hòa những quan hệ xã hội\" ở tác phẩm nào?",o:["Tư bản","Luận cương về Feuerbach (1845)","Tuyên ngôn ĐCS","Phê phán Cương lĩnh Gôta"],a:1,e:"Luận điểm thứ 6."},
+  {id:150,ch:3,sec:"3.5",clo:1,q:"Hiện tượng \"lao động tự tha hóa\" gắn liền với điều gì?",o:["CS nguyên thủy","Sở hữu tư nhân và phát triển cao độ dưới CNTB","XHCN","Tự cung tự cấp"],a:1,e:"Khắc phục khi xóa bỏ sở hữu tư nhân tư bản."},
+  {id:151,ch:3,sec:"3.5",clo:1,q:"Lực lượng quyết định nhất sáng tạo ra lịch sử?",o:["Vua chúa, anh hùng","Quần chúng nhân dân lao động","Nhà thần học","Tầng lớp thống trị"],a:1,e:"Sáng tạo vật chất, tinh thần và là động lực cách mạng."},
+  {id:152,ch:3,sec:"3.5",clo:1,q:"Bộ phận hạt nhân cơ bản của \"quần chúng nhân dân\"?",o:["Quý tộc","Những người lao động sản xuất của cải vật chất và tinh thần","Thương nhân đầu cơ","Giới tu sĩ"],a:1,e:"Nòng cốt là người lao động sản xuất."},
+  // --- CHƯƠNG 3 · CLO2 (24 câu: 153..176) ---
+  {id:153,ch:3,sec:"3.1",clo:2,q:"Vì sao phát triển các HT KT–XH là quá trình \"lịch sử – tự nhiên\"?",o:["Giống loài vật","Tuân theo quy luật khách quan nội tại (QHSX–LLSX, CSHT–KTTT)","Do thượng đế sắp đặt","Không khác biệt quốc gia"],a:1,e:"Vận động không phụ thuộc ý muốn chủ quan."},
+  {id:154,ch:3,sec:"3.1",clo:2,q:"Vì sao LLSX là yếu tố \"động\" và cách mạng hơn QHSX?",o:["Công cụ giữ nguyên","Con người luôn cải tiến công cụ, kỹ năng trong khi QHSX ổn định tương đối","QHSX bất biến","Do nhà nước ban hành"],a:1,e:"Mâu thuẫn dẫn đến thay thế QHSX cũ."},
+  {id:155,ch:3,sec:"3.1",clo:2,q:"Khi QHSX có yếu tố đi quá xa giả tạo so với trình độ LLSX thì hậu quả gì?",o:["LLSX nhảy vọt","Triệt tiêu động lực, kìm hãm LLSX phát triển","Không tác động","Hết mâu thuẫn"],a:1,e:"QHSX không lạc hậu nhưng cũng không vượt trước giả tạo."},
+  {id:156,ch:3,sec:"3.1",clo:2,q:"Quan hệ biện chứng giữa CSHT và KTTT?",o:["KTTT quyết định CSHT","CSHT quyết định KTTT; KTTT tác động trở lại CSHT (thúc đẩy hoặc kìm hãm)","Không tác động nhau","Chỉ quyết định tôn giáo"],a:1,e:"Tác động hai chiều biện chứng."},
+  {id:157,ch:3,sec:"3.1",clo:2,q:"Vì sao khoa học ngày nay là \"lực lượng sản xuất trực tiếp\"?",o:["Không cần máy móc","Tri thức kết tinh trực tiếp vào công nghệ, quy trình, kỹ năng tạo giá trị gia tăng","Thay thế QHSX","Thuộc KTTT"],a:1,e:"Trở thành động lực trực tiếp nâng cao năng suất."},
+  {id:158,ch:3,sec:"3.1",clo:2,q:"Vì sao một số nước \"bỏ qua\" HT KT–XH mà vẫn tuân theo quy luật lịch sử – tự nhiên?",o:["Phá vỡ quy luật","Kế thừa thành tựu nhân loại và điều kiện quốc tế, bỏ qua vị trí thống trị của QHSX lỗi thời","Ngẫu nhiên hoàn toàn","Chỉ cần ban hiến pháp"],a:1,e:"Tính phổ biến thống nhất với tính đặc thù."},
+  {id:159,ch:3,sec:"3.1",clo:2,q:"Câu \"Cối xay tay đưa lại lãnh chúa, cối xay hơi nước đưa lại nhà tư bản\" nhấn mạnh điều gì?",o:["Địa lý quyết định","Vai trò quyết định của LLSX đối với QHSX và chế độ xã hội","Ý chí lãnh chúa","Phong kiến bất biến"],a:1,e:"Minh họa quy luật LLSX – QHSX."},
+  {id:160,ch:3,sec:"3.2",clo:2,q:"Vì sao đấu tranh giai cấp là động lực trực tiếp thúc đẩy lịch sử trong xã hội có đối kháng?",o:["Làm giàu mọi người","Giải quyết mâu thuẫn LLSX mới – QHSX cũ, mở đường cho HT KT–XH tiến bộ","Xóa sạch văn hóa","Hoàn toàn ngẫu nhiên"],a:1,e:"Đỉnh cao là cách mạng xã hội."},
+  {id:161,ch:3,sec:"3.2",clo:2,q:"Quan hệ giữa lợi ích giai cấp và lợi ích dân tộc?",o:["Triệt tiêu nhau","Giai cấp chi phối tính chất vận động dân tộc; cần giải quyết hài hòa khi mất độc lập","Độc lập hoàn toàn","Giai cấp bóc lột đại diện dân tộc"],a:1,e:"Độc lập dân tộc gắn liền với CNXH."},
+  {id:162,ch:3,sec:"3.2",clo:2,q:"Vì sao khởi nghĩa nông dân phong kiến không tự thiết lập PTSX mới?",o:["Thiếu dũng cảm","Gắn với sản xuất nhỏ phân tán, không đại diện PTSX tiên tiến hơn","Phong kiến quá mạnh","Thiếu tôn giáo"],a:1,e:"Chỉ giai cấp đại diện LLSX mới mới làm được."},
+  {id:163,ch:3,sec:"3.2",clo:2,q:"Khác biệt hình thành dân tộc phương Tây so với phương Đông?",o:["Phương Đông không có","Phương Tây gắn với CNTB; phương Đông hình thành sớm do dựng nước, trị thủy, chống ngoại xâm","Phương Tây do trị thủy","Không khác biệt"],a:1,e:"Điều kiện lịch sử đa dạng."},
+  {id:164,ch:3,sec:"3.2",clo:2,q:"Vì sao giải phóng giai cấp công nhân gắn với giải phóng nhân loại?",o:["Công nhân bóc lột lại","Không có tư hữu TLSX để bảo vệ, xóa bỏ bóc lột là giải phóng toàn xã hội","Ít người nhất","Lợi ích đối lập"],a:1,e:"Cơ sở tính nhân đạo cộng sản."},
+  {id:165,ch:3,sec:"3.3",clo:2,q:"Vì sao Lênin gọi nhà nước XHCN là \"nhà nước nửa nhà nước\"?",o:["Yếu không có luật","Là công cụ của đa số lao động, tiến tới tự tiêu vong khi hết giai cấp","Quản lý nửa lãnh thổ","Không có đối ngoại"],a:1,e:"Không còn là công cụ trấn áp của thiểu số."},
+  {id:166,ch:3,sec:"3.3",clo:2,q:"Khác biệt căn bản giữa \"cách mạng xã hội\" và \"cải cách xã hội\"?",o:["Cách mạng luôn đổ máu","Cách mạng thay đổi toàn bộ chế độ (giành chính quyền); cải cách đổi cục bộ trong khuôn khổ cũ","Giống hệt nhau","Cải cách đổi giai cấp thống trị"],a:1,e:"Đảo chính chỉ đổi nhóm cầm quyền cùng giai cấp."},
+  {id:167,ch:3,sec:"3.3",clo:2,q:"Vì sao có \"tình thế cách mạng\" vẫn chưa đủ để cách mạng thắng lợi?",o:["Không có tác dụng","Cần nhân tố chủ quan chín muồi (đảng tiên phong, đường lối, tổ chức, thời cơ)","Chờ viện trợ","Quần chúng không cần tổ chức"],a:1,e:"Thống nhất khách quan và chủ quan."},
+  {id:168,ch:3,sec:"3.3",clo:2,q:"Nhà nước khác tổ chức thị tộc nguyên thủy ở điểm nào?",o:["Có người đứng đầu","Quản lý theo lãnh thổ, quyền lực cưỡng chế và thuế khóa","Không có quy định","Thị tộc có quân đội"],a:1,e:"3 đặc trưng cơ bản của nhà nước."},
+  {id:169,ch:3,sec:"3.4",clo:2,q:"Vì sao ý thức xã hội thường lạc hậu hơn tồn tại xã hội?",o:["Không muốn học","Do thói quen, tập quán ăn sâu, sự bảo thủ của giai cấp cũ và độ trễ nhận thức","TTXH không đổi","YTXH bất biến"],a:1,e:"Hủ tục tồn tại dai dẳng khi kinh tế đã đổi."},
+  {id:170,ch:3,sec:"3.4",clo:2,q:"Vì sao tư tưởng khoa học có thể \"vượt trước\" tồn tại xã hội?",o:["Không cần vật chất","Phản ánh đúng bản chất, quy luật nên dự báo được tương lai","Tiên tri thần bí","Luôn đúng 100%"],a:1,e:"Dựa trên quy luật khách quan."},
+  {id:171,ch:3,sec:"3.4",clo:2,q:"Quan hệ giữa tâm lý xã hội và hệ tư tưởng xã hội?",o:["Không ảnh hưởng","Tâm lý nuôi dưỡng hệ tư tưởng; hệ tư tưởng định hướng, nâng cao tâm lý","Tập hợp tin đồn","Tâm lý lý luận chặt hơn"],a:1,e:"Tác động qua lại hai chiều."},
+  {id:172,ch:3,sec:"3.4",clo:2,q:"Vì sao nước kinh tế kém (như Đức TK XVIII–XIX) vẫn có triết học rực rỡ?",o:["Nhờ tính độc lập tương đối và tính kế thừa của YTXH","Kinh tế không liên quan","Do khí hậu","YTXH quyết định kinh tế"],a:0,e:"Vẫn có thể \"chơi vĩ cầm thứ nhất\" trong triết học."},
+  {id:173,ch:3,sec:"3.5",clo:2,q:"Vì sao con người vừa là \"chủ thể\" vừa là \"sản phẩm\" của lịch sử?",o:["Do thần linh","Vừa thừa hưởng điều kiện lịch sử sẵn có, vừa lao động cải tạo hoàn cảnh","Chỉ thụ động","Tự tạo hoàn toàn tùy ý"],a:1,e:"Biện chứng giữa ý thức và quy luật khách quan."},
+  {id:174,ch:3,sec:"3.5",clo:2,q:"Quan hệ giữa vĩ nhân, lãnh tụ và quần chúng nhân dân?",o:["Vĩ nhân quyết định tất cả","Quần chúng quyết định, sản sinh vĩ nhân; vĩ nhân định hướng dẫn dắt","Vĩ nhân vô ích","Quần chúng luôn sai"],a:1,e:"Tránh sùng bái cá nhân và bình quân chủ nghĩa."},
+  {id:175,ch:3,sec:"3.5",clo:2,q:"Điểm vượt trội của Mác so với Feuerbach về bản chất con người?",o:["Bỏ qua sinh học","Feuerbach nhìn trừu tượng phi lịch sử; Mác nhìn hiện thực trong tổng hòa quan hệ xã hội","Chỉ là tình yêu","Giống hệt nhau"],a:1,e:"Đưa con người về thực tiễn lịch sử – xã hội."},
+  {id:176,ch:3,sec:"3.5",clo:2,q:"Giải quyết đúng đắn quan hệ cá nhân và xã hội trên cơ sở nào?",o:["Tuyệt đối hóa cá nhân","Thống nhất biện chứng và hài hòa lợi ích cá nhân với cộng đồng","Hòa tan cá nhân","Tách rời cộng đồng"],a:1,e:"Tự do mỗi người là điều kiện phát triển chung."},
+  // --- CHƯƠNG 3 · CLO3 (16 câu: 177..192) ---
+  {id:177,ch:3,sec:"3.1",clo:3,q:"Việt Nam phát triển kinh tế nhiều thành phần vận dụng quy luật nào?",o:["Phủ định quy luật","QHSX phù hợp trình độ LLSX phát triển không đều","Tách CSHT khỏi KTTT","Bao cấp mọi ngành"],a:1,e:"LLSX nước ta có nhiều tầng trình độ."},
+  {id:178,ch:3,sec:"3.1",clo:3,q:"Cải cách thể chế pháp luật gỡ khó cho doanh nghiệp là vận dụng mối quan hệ nào?",o:["Điều chỉnh KTTT thúc đẩy CSHT","Đổi khí hậu","KTTT ngược CSHT","Tách luật khỏi kinh tế"],a:0,e:"Hoàn thiện KTTT giải phóng sản xuất."},
+  {id:179,ch:3,sec:"3.1",clo:3,q:"Mua phần mềm ERP đắt nhưng nhân viên thiếu kỹ năng số nên thất bại, bài học là gì?",o:["Mua đắt hơn","Chưa đồng bộ công cụ lao động với trình độ người lao động trong LLSX","KTTT kìm tôn giáo","Nhân khẩu xấu"],a:1,e:"Người lao động là yếu tố quyết định."},
+  {id:180,ch:3,sec:"3.1",clo:3,q:"Kết hợp \"đổi mới kinh tế làm trung tâm\" với \"từng bước đổi mới chính trị\" vận dụng cặp nào?",o:["Đơn nhất – chung","CSHT – KTTT","Đứng im – vận động","Vô thức – tiềm thức"],a:1,e:"Kinh tế nền tảng, chính trị bảo đảm định hướng."},
+  {id:181,ch:3,sec:"3.1",clo:3,q:"Đại học tăng cường chuyển giao công nghệ gắn doanh nghiệp phát huy vai trò gì?",o:["Biến khoa học thành LLSX trực tiếp","Thành tôn giáo","Tách lý thuyết","Kìm công cụ"],a:0,e:"Kết nối đào tạo – nghiên cứu – sản xuất."},
+  {id:182,ch:3,sec:"3.2",clo:3,q:"Liên minh công – nông – trí thức ở Việt Nam nhằm mục đích thực tiễn gì?",o:["Tạo mâu thuẫn mới","Nền tảng vững chắc cho khối đại đoàn kết toàn dân tộc","Xóa doanh nhân","Thay nhà nước"],a:1,e:"Nòng cốt của đại đoàn kết dân tộc."},
+  {id:183,ch:3,sec:"3.2",clo:3,q:"Phát triển KT–XH vùng dân tộc thiểu số và giữ bản sắc thể hiện nguyên tắc nào?",o:["Đồng hóa","Bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển","Tách biệt","Chỉ lo đô thị"],a:1,e:"Quan điểm Mác – Lênin về bình đẳng dân tộc."},
+  {id:184,ch:3,sec:"3.2",clo:3,q:"Văn hóa doanh nghiệp tôn trọng quyền lợi công nhân và pháp luật giúp giải quyết gì?",o:["Giải quyết hợp lý mâu thuẫn lợi ích chủ – thợ","Xóa lợi nhuận","Đình công trái luật","Phủ nhận thị trường"],a:0,e:"Điều hòa mâu thuẫn theo hướng tiến bộ."},
+  {id:185,ch:3,sec:"3.3",clo:3,q:"Xây dựng Nhà nước pháp quyền XHCN của dân, do dân, vì dân thực hiện đặc điểm nào?",o:["Thu hẹp làm chủ","Phát huy dân chủ, thống nhất chức năng chính trị và xã hội phục vụ nhân dân","Bỏ kiểm soát quyền lực","Đứng trên hiến pháp"],a:1,e:"Quyền lực thống nhất có kiểm soát."},
+  {id:186,ch:3,sec:"3.3",clo:3,q:"Phát động tổng khởi nghĩa tháng 8/1945 ngay khi Nhật đầu hàng là nghệ thuật gì?",o:["Phiêu lưu","Nắm bắt chính xác tình thế và thời cơ cách mạng","Chờ trao quyền","Cải cách ôn hòa"],a:1,e:"Kết hợp khách quan và chủ quan."},
+  {id:187,ch:3,sec:"3.3",clo:3,q:"Phòng, chống tham nhũng và minh bạch ngân sách giúp củng cố điều gì?",o:["Giảm lòng tin","Tính trong sạch, hiệu lực quản lý và niềm tin nhân dân","Giảm pháp chế","Phủ nhận trách nhiệm"],a:1,e:"Kiểm soát chặt quyền lực công."},
+  {id:188,ch:3,sec:"3.4",clo:3,q:"Biện pháp căn bản xóa bỏ hủ tục tảo hôn, mê tín dị đoan lâu dài?",o:["Chỉ xử phạt","Nâng cao đời sống vật chất (TTXH) song song tuyên truyền giáo dục","Tổ chức lễ hội","Coi là bất biến"],a:1,e:"Vận dụng vai trò quyết định của TTXH."},
+  {id:189,ch:3,sec:"3.4",clo:3,q:"Xây dựng văn hóa Việt Nam \"tiên tiến, đậm đà bản sắc\" vận dụng đặc điểm nào?",o:["Lạc hậu tuyệt đối","Tính kế thừa chọn lọc kết hợp tiếp thu tinh hoa nhân loại","Phủ định sạch trơn","Bất biến phong tục"],a:1,e:"Giữ bản sắc và mở cửa hội nhập."},
+  {id:190,ch:3,sec:"3.4",clo:3,q:"Trang bị tư duy phản biện chống tin giả củng cố hình thái YTXH nào?",o:["Tâm lý đám đông","Ý thức khoa học và bản lĩnh chính trị","Thần thoại","Mê tín cảm tính"],a:1,e:"Dựa vào bằng chứng và lý trí."},
+  {id:191,ch:3,sec:"3.5",clo:3,q:"Công ty vừa áp dụng KPI công bằng vừa chăm lo sức khỏe tinh thần nhân viên thể hiện gì?",o:["Coi người là công cụ","Con người vừa là mục tiêu vừa là động lực trung tâm phát triển","Bỏ năng suất","Cá nhân trên tất cả"],a:1,e:"Chiến lược phát triển con người toàn diện."},
+  {id:192,ch:3,sec:"3.5",clo:3,q:"Sinh viên tham gia CLB, NCKH và tình nguyện là hoàn thiện bản chất người theo luận điểm nào?",o:["Tách rời xã hội","Phát triển qua thực tiễn và các quan hệ xã hội phong phú","Thuần túy sinh học","Chỉ di truyền"],a:1,e:"Tổng hòa những quan hệ xã hội."},
+  // --- CHƯƠNG 3 · CLO5 (8 câu: 193..200) ---
+  {id:193,ch:3,sec:"3.1",clo:5,q:"Phản biện \"KTTT định hướng XHCN là pha trộn mâu thuẫn\"?",o:["Đúng","Sai, KTTT là thành tựu chung; định hướng XHCN gắn tăng trưởng với công bằng","Xóa tư nhân","Thị trường tự hết bất bình đẳng"],a:1,e:"KTTT là công cụ khách quan phục vụ mục tiêu XHCN."},
+  {id:194,ch:3,sec:"3.1",clo:5,q:"Phản biện \"Chủ nghĩa Mác lỗi thời vì Việt Nam bỏ qua TBCN\"?",o:["Đúng","Bỏ qua vị trí thống trị QHSX/KTTT TBCN nhưng vẫn kế thừa thành tựu KH–CN nhân loại","Phủ nhận công nghệ Tây","Bắt buộc trải qua nguyên vẹn"],a:1,e:"Hiểu đúng nội dung \"bỏ qua\" biện chứng."},
+  {id:195,ch:3,sec:"3.2",clo:5,q:"Phản biện \"Thời đại số không còn giai cấp công nhân\"?",o:["Đúng","Sai, công nhân hiện đại trí thức hóa nhưng vẫn gắn LLSX hiện đại và không nắm TLSX chủ yếu","Chỉ cơ khí TK XIX","Trí thức thay thế hết"],a:1,e:"Bản chất kinh tế – xã hội không mất đi."},
+  {id:196,ch:3,sec:"3.2",clo:5,q:"Phản biện \"Hội nhập quốc tế sẽ làm tan rã chủ quyền và bản sắc\"?",o:["Đóng cửa hoàn toàn","Hội nhập chủ động trên nền nội lực, giữ độc lập tự chủ giúp nâng sức mạnh dân tộc","Hy sinh chủ quyền","Đồng hóa tốt đẹp"],a:1,e:"Độc lập tự chủ và hội nhập bổ trợ nhau."},
+  {id:197,ch:3,sec:"3.3",clo:5,q:"Phản biện \"Đa nguyên đa đảng là điều kiện duy nhất để có dân chủ\"?",o:["Đo bằng số đảng","Dân chủ thực chất là quyền làm chủ của nhân dân và hiệu quả phát triển phù hợp lịch sử","Không cần lắng nghe","1 mô hình duy nhất"],a:1,e:"Bác bỏ áp đặt mô hình cứng nhắc."},
+  {id:198,ch:3,sec:"3.4",clo:5,q:"Phản biện \"Giáo dục đạo đức vô ích khi kinh tế chưa giàu\"?",o:["Đúng","Sai, YTXH độc lập tương đối và tác động ngược thúc đẩy phát triển bền vững","Đạo đức thay kinh tế","TTXH không ảnh hưởng"],a:1,e:"Văn hóa tiến bộ dẫn đường."},
+  {id:199,ch:3,sec:"3.4",clo:5,q:"Phản biện \"Gạt bỏ toàn bộ truyền thống để Tây hóa mới hiện đại\"?",o:["Tây hóa tuyệt đối","Tiếp thu chọn lọc tinh hoa thế giới đồng thời giữ giá trị cốt lõi bản sắc dân tộc","Bảo thủ khép kín","Phủ nhận khoa học"],a:1,e:"Kế thừa biện chứng."},
+  {id:200,ch:3,sec:"3.5",clo:5,q:"Phản biện \"Phát triển chỉ cần đo bằng GDP bất chấp môi trường, giàu nghèo\"?",o:["GDP giải quyết hết","Tăng trưởng kinh tế phải gắn tiến bộ, công bằng xã hội và bền vững vì con người","Ngừng tăng trưởng","Con người phục vụ vốn"],a:1,e:"Con người là trung tâm của sự phát triển."}
+];
+
+// ========== 2. 24 FLASHCARD CỤ THỂ (BAO TRÙM 3 CHƯƠNG) ==========
+const FLASHCARDS = [
+  {ch:1,tag:"Nguồn gốc",f:"Triết học ra đời vào khoảng thời gian nào và ở đâu?",b:"Khoảng thế kỷ VIII–VI tr.CN ở cả phương Đông và phương Tây (nguồn gốc nhận thức và nguồn gốc xã hội)."},
+  {ch:1,tag:"Thuật ngữ",f:"Ý nghĩa gốc của Philosophia (Hy Lạp) & Dar'sana (Ấn Độ)?",b:"Philosophia: yêu mến sự thông thái (Socrates dùng \"triết học\"). Dar'sana: chiêm ngưỡng, tri thức dựa trên lý trí."},
+  {ch:1,tag:"Thế giới quan",f:"3 thành phần chủ yếu hợp thành thế giới quan?",b:"Tri thức (cơ sở trực tiếp), niềm tin (tri thức được kiểm nghiệm) và lý tưởng (trình độ cao nhất)."},
+  {ch:1,tag:"Vấn đề cơ bản",f:"Hai mặt của vấn đề cơ bản của triết học (Ăngghen)?",b:"(1) Bản thể luận: cái nào có trước? → CNDV vs CNDT. (2) Nhận thức luận: có nhận thức được không? → Khả tri vs Bất khả tri."},
+  {ch:1,tag:"Phương pháp",f:"Nhận xét của Ph.Ăngghen về phương pháp siêu hình?",b:"“Chỉ nhìn thấy cây mà không thấy rừng” (cô lập, tĩnh tại, nguyên nhân bên ngoài)."},
+  {ch:1,tag:"Nguồn gốc Mác",f:"3 nguồn gốc lý luận trực tiếp của chủ nghĩa Mác?",b:"Triết học cổ điển Đức (Hegel, Feuerbach), KTCT cổ điển Anh (Smith, Ricardo), CNXH không tưởng Pháp (Saint-Simon, Fourier)."},
+  {ch:1,tag:"KHTN TK XIX",f:"3 phát minh KHTN tiền đề ra đời triết học Mác?",b:"Định luật bảo toàn và chuyển hóa năng lượng, Thuyết tế bào, Thuyết tiến hóa Darwin."},
+  {ch:2,tag:"Vật chất",f:"Đặc tính duy nhất của vật chất theo V.I.Lênin (1908)?",b:"Thực tại khách quan, tồn tại độc lập với ý thức và được ý thức phản ánh."},
+  {ch:2,tag:"Vận động",f:"5 hình thức vận động cơ bản xếp từ thấp đến cao?",b:"Cơ học → Vật lý → Hóa học → Sinh học → Xã hội. Vận động là tuyệt đối; đứng im là tương đối, tạm thời."},
+  {ch:2,tag:"Ý thức",f:"“Vỏ vật chất” của tư duy & nhân tố cốt lõi của ý thức?",b:"Vỏ vật chất: Ngôn ngữ. Nhân tố cốt lõi nhất: Tri thức."},
+  {ch:2,tag:"Nguyên lý 1",f:"Cơ sở của mối liên hệ phổ biến là gì? 3 tính chất?",b:"Cơ sở: tính thống nhất vật chất của thế giới. 3 tính chất: khách quan, phổ biến, đa dạng phong phú."},
+  {ch:2,tag:"PPL Toàn diện",f:"Phân biệt 3 lỗi sai: Phiến diện, Ngụy biện, Chiết trung?",b:"Phiến diện: thấy mặt này bỏ mặt khác. Ngụy biện: đánh tráo cơ bản ↔ không cơ bản. Chiết trung: lắp ghép vô nguyên tắc."},
+  {ch:2,tag:"Nguyên lý 2",f:"Phân biệt Vận động, Phát triển, Tiến hóa và Tiến bộ?",b:"Vận động: biến đổi nói chung. Phát triển: đi lên. Tiến hóa: từ từ thích nghi. Tiến bộ: giá trị tích cực lượng hóa được."},
+  {ch:2,tag:"PPL Thứ 3",f:"Nguyên tắc Lịch sử – Cụ thể chống lại sai lầm nào?",b:"Chủ nghĩa giáo điều, rập khuôn máy móc, xem xét sự vật tách rời không gian – thời gian."},
+  {ch:2,tag:"Phạm trù",f:"Cái chung và cái đơn nhất tồn tại ở đâu?",b:"Chỉ tồn tại trong cái riêng, thông qua cái riêng (chỉ cái riêng tồn tại độc lập)."},
+  {ch:2,tag:"QL Lượng–Chất",f:"4 khái niệm cốt lõi của quy luật lượng – chất?",b:"Chất, Lượng, Độ (giới hạn chưa đổi chất), Điểm nút và Bước nhảy (ra đời chất mới)."},
+  {ch:2,tag:"QL Mâu thuẫn",f:"Quy luật nào là HẠT NHÂN của phép biện chứng duy vật?",b:"Quy luật thống nhất (tương đối) và đấu tranh (tuyệt đối) của các mặt đối lập."},
+  {ch:2,tag:"QL Phủ định",f:"2 đặc trưng cơ bản của phủ định biện chứng?",b:"Tính khách quan (tự phủ định) và tính kế thừa (giữ chọn lọc cái tích cực). Khuynh hướng: đường xoáy ốc."},
+  {ch:2,tag:"Nhận thức",f:"3 hình thức cảm tính & 3 hình thức lý tính?",b:"Cảm tính: Cảm giác, tri giác, biểu tượng. Lý tính: Khái niệm, phán đoán, suy lý."},
+  {ch:3,tag:"HT KT–XH",f:"Yếu tố quyết định nhất trong LLSX và QHSX?",b:"Trong LLSX: Người lao động (công cụ LĐ động nhất). Trong QHSX: Sở hữu TLSX."},
+  {ch:3,tag:"CSHT & KTTT",f:"Cơ sở hạ tầng (CSHT) là gì? Bộ phận mạnh nhất của KTTT?",b:"CSHT là toàn bộ QHSX (cơ cấu kinh tế). Bộ phận mạnh nhất của KTTT là Nhà nước."},
+  {ch:3,tag:"Giai cấp",f:"Định nghĩa giai cấp hoàn chỉnh của Lênin ở đâu?",b:"Tác phẩm Sáng kiến vĩ đại (1919). Khác nhau cơ bản nhất là quan hệ đối với TLSX."},
+  {ch:3,tag:"Nhà nước",f:"3 đặc trưng phân biệt Nhà nước với Thị tộc?",b:"Quản lý theo lãnh thổ; cơ quan quyền lực cưỡng chế chuyên nghiệp; hệ thống thuế khóa."},
+  {ch:3,tag:"YTXH",f:"5 biểu hiện tính độc lập tương đối của ý thức xã hội?",b:"Thường lạc hậu; có thể vượt trước; có tính kế thừa; tác động qua lại; tác động trở lại TTXH."}
+];
+
+// ========== 3. STATE & MATRIX ==========
+const MATRIX_50 = {
+  "1-1":4,"1-2":3,"1-3":2,"1-5":1,
+  "2-1":8,"2-2":6,"2-3":4,"2-5":2,
+  "3-1":8,"3-2":6,"3-3":4,"3-5":2
+};
+const K_THEME = "ge4091_v4_theme";
+const K_HIST = "ge4091_v4_hist";
+const K_DRAFT = "ge4091_v4_draft";
+const K_QS = "ge4091_v4_qs";
+const K_FC_DONE = "ge4091_v4_fc";
+
+let QUESTIONS = safeGetJSON(K_QS, null);
+if (!Array.isArray(QUESTIONS) || QUESTIONS.length === 0) QUESTIONS = DEFAULT_QUESTIONS.slice();
+let HISTORY = safeGetJSON(K_HIST, []);
+let fcOrder = FLASHCARDS.slice();
+let fcIdx = 0;
+let fcDone = safeGetJSON(K_FC_DONE, []);
+
+let bankPage = 1;
+const BANK_PER_PAGE = 20;
+let bankShowAll = false;
+
+let examItems = [], examIdx = 0, examAns = {}, examFlags = [];
+let examTimer = null, examSecLeft = 3600, examTotalSec = 3600, examLabel = "";
+
+// ========== 4. NAVIGATION & THEME ==========
+function switchTab(name) {
+  document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+  var target = document.getElementById("tab-" + name);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-tab-btn") === name);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function applyTheme(t) {
+  document.body.classList.toggle("dark", t === "dark");
+  var btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = t === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+
+// ========== 5. HOME & MATRIX STATS ==========
+function renderHome() {
+  var c1 = 0, c2 = 0, c3 = 0;
+  var counts = {};
+  QUESTIONS.forEach(function(q) {
+    if (q.ch === 1) c1++; else if (q.ch === 2) c2++; else if (q.ch === 3) c3++;
+    var k = q.ch + "-" + q.clo;
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  document.getElementById("statBankTotal").textContent = QUESTIONS.length;
+  document.getElementById("statBankSplit").textContent = "Ch1: " + c1 + " · Ch2: " + c2 + " · Ch3: " + c3;
+  document.getElementById("statAttempts").textContent = HISTORY.length;
+  document.getElementById("statBestScore").textContent = HISTORY.length
+    ? Math.max.apply(null, HISTORY.map(function(h){ return h.score; })).toFixed(2)
+    : "—";
+
+  var draft = safeGetJSON(K_DRAFT, null);
+  document.getElementById("resumeBanner").style.display = (draft && !examTimer) ? "block" : "none";
+
+  var rows = [
+    { ch: 1, name: "Chương 1: Triết học & vai trò trong đời sống" },
+    { ch: 2, name: "Chương 2: Chủ nghĩa duy vật biện chứng" },
+    { ch: 3, name: "Chương 3: Chủ nghĩa duy vật lịch sử" }
+  ];
+  var html = "";
+  var sumBank = 0;
+  rows.forEach(function(r) {
+    var m1 = MATRIX_50[r.ch+"-1"], m2 = MATRIX_50[r.ch+"-2"], m3 = MATRIX_50[r.ch+"-3"], m5 = MATRIX_50[r.ch+"-5"];
+    var b1 = counts[r.ch+"-1"]||0, b2 = counts[r.ch+"-2"]||0, b3 = counts[r.ch+"-3"]||0, b5 = counts[r.ch+"-5"]||0;
+    var bt = b1+b2+b3+b5; sumBank += bt;
+    html += "<tr><td><strong>" + r.name + "</strong></td>" +
+      "<td class='tc'>"+m1+"</td><td class='tc'>"+m2+"</td><td class='tc'>"+m3+"</td><td class='tc'>"+m5+"</td><td class='tc'><strong>"+(m1+m2+m3+m5)+"</strong></td>" +
+      "<td class='tc'>"+b1+"</td><td class='tc'>"+b2+"</td><td class='tc'>"+b3+"</td><td class='tc'>"+b5+"</td><td class='tc'><strong style='color:var(--ok)'>"+bt+"</strong></td></tr>";
+  });
+  html += "<tr style='background:var(--surface-2);font-weight:700;'><td>Tổng cộng</td>" +
+    "<td class='tc'>20</td><td class='tc'>15</td><td class='tc'>10</td><td class='tc'>5</td><td class='tc'>50</td>" +
+    "<td class='tc'>"+(counts["1-1"]+counts["2-1"]+counts["3-1"])+"</td>" +
+    "<td class='tc'>"+(counts["1-2"]+counts["2-2"]+counts["3-2"])+"</td>" +
+    "<td class='tc'>"+(counts["1-3"]+counts["2-3"]+counts["3-3"])+"</td>" +
+    "<td class='tc'>"+(counts["1-5"]+counts["2-5"]+counts["3-5"])+"</td>" +
+    "<td class='tc' style='color:var(--ok)'>"+sumBank+"</td></tr>";
+  document.getElementById("matrixTableBody").innerHTML = html;
+
+  var hc = document.getElementById("historyContainer");
+  if (!HISTORY.length) {
+    hc.innerHTML = "Chưa có lượt thi thử nào.";
+  } else {
+    var th = "<table><thead><tr><th>Ngày</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>";
+    HISTORY.slice(0, 6).forEach(function(h) {
+      th += "<tr><td>"+esc(h.date)+"</td><td>"+esc(h.label)+"</td><td class='tc'>"+h.correct+"/"+h.total+"</td><td class='tc'><strong>"+h.score.toFixed(2)+"</strong></td></tr>";
+    });
+    hc.innerHTML = th + "</tbody></table>";
+  }
+}
+
+// ========== 6. FLASHCARD LOGIC ==========
+function renderFlashcard() {
+  var c = fcOrder[fcIdx];
+  if (!c) return;
+  document.getElementById("fcCard").classList.remove("flipped");
+  document.getElementById("fcCounter").textContent = "Thẻ " + (fcIdx + 1) + " / " + fcOrder.length;
+  document.getElementById("fcMasteredText").textContent = "Đã thuộc: " + fcDone.length + " / " + FLASHCARDS.length;
+  document.getElementById("fcTag").textContent = "Chương " + c.ch + " · " + c.tag;
+  document.getElementById("fcFront").textContent = c.f;
+  document.getElementById("fcBack").textContent = c.b;
+  var done = fcDone.indexOf(c.f) >= 0;
+  document.getElementById("fcMasterBtn").textContent = done ? "✅ Đã thuộc thẻ này" : "✓ Đánh dấu Đã thuộc";
+}
+
+// ========== 7. EXAM ENGINE ==========
+function wrapQuestion(q) {
+  var opts = q.o.map(function(txt, i) { return { txt: txt, ok: i === q.a }; });
+  var mixed = shuffle(opts);
+  var newA = 0;
+  for (var i = 0; i < mixed.length; i++) if (mixed[i].ok) { newA = i; break; }
+  return { id: q.id, ch: q.ch, sec: q.sec, clo: q.clo, q: q.q, o: mixed.map(function(x){return x.txt;}), a: newA, e: q.e };
+}
+function buildMatrixExam() {
+  var picked = [];
+  Object.keys(MATRIX_50).forEach(function(key) {
+    var parts = key.split("-");
+    var ch = Number(parts[0]), clo = Number(parts[1]), need = MATRIX_50[key];
+    var pool = shuffle(QUESTIONS.filter(function(q) { return q.ch === ch && q.clo === clo; }));
+    picked = picked.concat(pool.slice(0, need));
+  });
+  return shuffle(picked).map(wrapQuestion);
+}
+function saveDraft() {
+  safeSetJSON(K_DRAFT, {
+    examItems: examItems, examIdx: examIdx, examAns: examAns,
+    examFlags: examFlags, examSecLeft: examSecLeft, examTotalSec: examTotalSec, examLabel: examLabel
+  });
+}
+function startExam(isResume) {
+  if (!isResume) {
+    var mode = document.querySelector("input[name='examMode']:checked").value;
+    if (mode === "matrix") {
+      examItems = buildMatrixExam();
+      examTotalSec = 3600;
+      examLabel = "Chuẩn Ma trận 50 câu";
+    } else {
+      var ch = document.getElementById("examChSelect").value;
+      var clo = document.getElementById("examCloSelect").value;
+      var cnt = Number(document.getElementById("examCountSelect").value);
+      var pool = QUESTIONS.filter(function(q) {
+        return (ch === "all" || q.ch === Number(ch)) && (clo === "all" || q.clo === Number(clo));
+      });
+      if (!pool.length) { showToast("Không có câu hỏi phù hợp bộ lọc!"); return; }
+      examItems = shuffle(pool).slice(0, Math.min(cnt, pool.length)).map(wrapQuestion);
+      examTotalSec = examItems.length * 72;
+      examLabel = "Luyện tập " + examItems.length + " câu";
+    }
+    examIdx = 0; examAns = {}; examFlags = []; examSecLeft = examTotalSec;
+    saveDraft();
+  }
+  document.getElementById("examSetupCard").style.display = "none";
+  document.getElementById("examResultBox").style.display = "none";
+  document.getElementById("examActiveBox").style.display = "block";
+  document.getElementById("examTotalCount").textContent = examItems.length;
+  startExamTimer();
+  renderExamQuestion();
+  renderExamPalette();
+}
+function startExamTimer() {
+  clearInterval(examTimer);
+  var el = document.getElementById("examTimerText");
+  function tick() {
+    var m = String(Math.floor(Math.max(0, examSecLeft) / 60)).padStart(2, "0");
+    var s = String(Math.max(0, examSecLeft) % 60).padStart(2, "0");
+    el.textContent = m + ":" + s;
+    el.classList.toggle("timer-warn", examSecLeft < 300);
+    if (examSecLeft <= 0) { clearInterval(examTimer); finishExam(); return; }
+    examSecLeft--;
+    if (examSecLeft % 5 === 0) saveDraft();
+  }
+  tick();
+  examTimer = setInterval(tick, 1000);
+}
+function renderExamQuestion() {
+  var q = examItems[examIdx];
+  if (!q) return;
+  document.getElementById("examQBadge").textContent = "Câu " + (examIdx + 1) + " / " + examItems.length;
+  document.getElementById("examQMeta").textContent = "Ch" + q.ch + " · " + q.sec + " · CLO" + q.clo;
+  document.getElementById("examQText").textContent = q.q;
+  var fl = examFlags.indexOf(examIdx) >= 0;
+  document.getElementById("examFlagBtn").textContent = fl ? "🚩 Đã đánh dấu" : "🚩 Đánh dấu xem lại";
+  var letters = ["A", "B", "C", "D"];
+  var sel = examAns[examIdx];
+  var html = "";
+  q.o.forEach(function(opt, i) {
+    html += "<button type='button' class='opt-btn" + (sel === i ? " selected" : "") + "' data-opt-idx='" + i + "'>" +
+      "<span class='opt-key'>" + letters[i] + "</span><span>" + esc(opt) + "</span></button>";
+  });
+  document.getElementById("examOptionsBox").innerHTML = html;
+  document.getElementById("examPrevBtn").disabled = examIdx === 0;
+  document.getElementById("examNextBtn").disabled = examIdx === examItems.length - 1;
+  document.getElementById("examDoneCount").textContent = Object.keys(examAns).length;
+}
+function renderExamPalette() {
+  var html = "";
+  for (var i = 0; i < examItems.length; i++) {
+    var cls = "pal-btn";
+    if (examFlags.indexOf(i) >= 0) cls += " flagged";
+    else if (examAns[i] !== undefined) cls += " answered";
+    if (i === examIdx) cls += " current";
+    html += "<button type='button' class='" + cls + "' data-pal-idx='" + i + "'>" + (i + 1) + "</button>";
+  }
+  document.getElementById("examPalette").innerHTML = html;
+}
+function finishExam() {
+  clearInterval(examTimer);
+  examTimer = null;
+  storage.del(K_DRAFT);
+  document.getElementById("submitModal").classList.remove("open");
+
+  var correct = 0, wrong = 0, skip = 0;
+  var chS = {1:{c:0,t:0},2:{c:0,t:0},3:{c:0,t:0}};
+  var cloS = {1:{c:0,t:0},2:{c:0,t:0},3:{c:0,t:0},5:{c:0,t:0}};
+  examItems.forEach(function(q, i) {
+    var a = examAns[i];
+    chS[q.ch].t++; cloS[q.clo].t++;
+    if (a === undefined) skip++;
+    else if (a === q.a) { correct++; chS[q.ch].c++; cloS[q.clo].c++; }
+    else wrong++;
+  });
+  var score = (correct / examItems.length) * 10;
+  var used = Math.max(1, examTotalSec - Math.max(0, examSecLeft));
+  var dur = String(Math.floor(used/60)).padStart(2,"0") + ":" + String(used%60).padStart(2,"0");
+  HISTORY.unshift({ date: new Date().toLocaleDateString("vi-VN"), label: examLabel, correct: correct, total: examItems.length, score: score, dur: dur });
+  safeSetJSON(K_HIST, HISTORY.slice(0, 25));
+
+  document.getElementById("examActiveBox").style.display = "none";
+  document.getElementById("examResultBox").style.display = "block";
+  document.getElementById("resScore").textContent = score.toFixed(2);
+  document.getElementById("resCorrect").textContent = correct;
+  document.getElementById("resWrong").textContent = wrong;
+  document.getElementById("resSkip").textContent = skip;
+  document.getElementById("resMeta").textContent = examLabel + " · Thời gian làm bài: " + dur;
+
+  function drawBars(id, items) {
+    var h = "";
+    items.forEach(function(it) {
+      if (!it.t) return;
+      var pct = Math.round(it.c * 100 / it.t);
+      h += "<div style='margin-bottom:8px;'><div style='display:flex;justify-content:space-between;font-size:12.5px;'><span>" + it.l + "</span><strong>" + it.c + "/" + it.t + " (" + pct + "%)</strong></div><div class='bar-bg'><div class='bar-fill' style='width:" + pct + "%'></div></div></div>";
+    });
+    document.getElementById(id).innerHTML = h;
+  }
+  drawBars("resChartCh", [{l:"Chương 1",c:chS[1].c,t:chS[1].t},{l:"Chương 2",c:chS[2].c,t:chS[2].t},{l:"Chương 3",c:chS[3].c,t:chS[3].t}]);
+  drawBars("resChartClo", [{l:"CLO1",c:cloS[1].c,t:cloS[1].t},{l:"CLO2",c:cloS[2].c,t:cloS[2].t},{l:"CLO3",c:cloS[3].c,t:cloS[3].t},{l:"CLO5",c:cloS[5].c,t:cloS[5].t}]);
+  renderReview("all");
+  renderHome();
+}
+function renderReview(filter) {
+  var letters = ["A", "B", "C", "D"];
+  var html = "";
+  examItems.forEach(function(q, i) {
+    var a = examAns[i];
+    if (filter === "wrong" && a === q.a) return;
+    if (filter === "flagged" && examFlags.indexOf(i) < 0) return;
+    var ok = a === q.a;
+    html += "<div class='q-card'><div style='font-size:12px;margin-bottom:6px;'><span class='pill pill-blue'>Câu " + (i+1) + "</span> <span class='pill pill-amber'>Ch"+q.ch+" · "+q.sec+" · CLO"+q.clo+"</span> <strong style='margin-left:6px;color:"+(ok?"var(--ok)":"var(--err)")+"'>"+(a===undefined?"Bỏ trống":(ok?"Đúng":"Sai"))+"</strong></div>" +
+      "<div style='font-weight:600;margin-bottom:8px;'>" + esc(q.q) + "</div>" +
+      "<div style='font-size:13px;color:var(--text-muted);margin-bottom:6px;'>Đáp án đúng: <strong style='color:var(--ok)'>" + letters[q.a] + ". " + esc(q.o[q.a]) + "</strong>" + (a !== undefined && !ok ? " · Bạn chọn: <strong style='color:var(--err)'>" + letters[a] + ". " + esc(q.o[a]) + "</strong>" : "") + "</div>" +
+      "<div style='font-size:13px;background:var(--surface-2);padding:8px 10px;border-radius:7px;'><strong>Giải thích:</strong> " + esc(q.e) + "</div></div>";
+  });
+  document.getElementById("reviewList").innerHTML = html || "<div class='card'>Không có câu nào thuộc bộ lọc này.</div>";
+}
+
+// ========== 8. BANK 200 QUESTIONS ==========
+function renderBank() {
+  var q = (document.getElementById("bankSearchInput").value || "").trim().toLowerCase();
+  var ch = document.getElementById("bankChFilter").value;
+  var clo = document.getElementById("bankCloFilter").value;
+  var filtered = QUESTIONS.filter(function(it) {
+    if (ch !== "all" && it.ch !== Number(ch)) return false;
+    if (clo !== "all" && it.clo !== Number(clo)) return false;
+    if (q && (it.q + " " + it.e).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  document.getElementById("bankCountText").textContent = "Hiển thị " + filtered.length + " / " + QUESTIONS.length + " câu";
+  var pages = Math.max(1, Math.ceil(filtered.length / BANK_PER_PAGE));
+  if (bankPage > pages) bankPage = pages;
+  var slice = filtered.slice((bankPage - 1) * BANK_PER_PAGE, bankPage * BANK_PER_PAGE);
+  var letters = ["A", "B", "C", "D"];
+  var html = "";
+  slice.forEach(function(it) {
+    html += "<div class='q-card'>" +
+      "<div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;'>" +
+      "<div><span class='pill pill-blue'>#" + it.id + "</span> <span class='pill pill-amber'>Ch" + it.ch + " · " + it.sec + " · CLO" + it.clo + "</span></div>" +
+      "<button type='button' class='btn btn-sm toggle-ans-btn'>Hiện đáp án</button></div>" +
+      "<div style='font-weight:600;margin-bottom:8px;'>" + esc(it.q) + "</div>" +
+      "<div style='font-size:13.5px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;'>" +
+      it.o.map(function(o, i) { return "<div style='padding:6px 9px;background:var(--surface-2);border-radius:7px;'><strong>" + letters[i] + ".</strong> " + esc(o) + "</div>"; }).join("") +
+      "</div><div class='q-ans" + (bankShowAll ? " show" : "") + "'><strong>Đáp án: " + letters[it.a] + ". " + esc(it.o[it.a]) + "</strong><br>Giải thích: " + esc(it.e) + "</div></div>";
+  });
+  document.getElementById("bankList").innerHTML = html || "<div class='card'>Không tìm thấy câu hỏi nào.</div>";
+
+  var ph = "";
+  for (var p = 1; p <= pages; p++) {
+    ph += "<button type='button' class='btn btn-sm" + (p === bankPage ? " btn-primary" : "") + "' data-bpage='" + p + "'>" + p + "</button>";
+  }
+  document.getElementById("bankPagination").innerHTML = ph;
+}
+
+// ========== 9. EXPORT / IMPORT ==========
+function openExport(title, filename, content, mime) {
+  try {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Đã tải " + filename);
+  } catch (e) {
+    document.getElementById("exportModalTitle").textContent = title;
+    document.getElementById("exportTextarea").value = content;
+    document.getElementById("exportModal").classList.add("open");
+  }
+}
+
+// ========== 10. INIT & EVENT DELEGATION ==========
+function init() {
+  try {
+    applyTheme(storage.get(K_THEME) || "light");
+    renderHome();
+    renderFlashcard();
+    renderBank();
+
+    document.addEventListener("click", function(e) {
+      var t = e.target;
+
+      // Tab buttons
+      var tabBtn = t.closest("[data-tab-btn], [data-go-tab]");
+      if (tabBtn) {
+        switchTab(tabBtn.getAttribute("data-tab-btn") || tabBtn.getAttribute("data-go-tab"));
+        return;
+      }
+      // Theme
+      if (t.closest("#themeToggleBtn")) {
+        var next = document.body.classList.contains("dark") ? "light" : "dark";
+        storage.set(K_THEME, next);
+        applyTheme(next);
+        return;
+      }
+      // Theory chapter filters
+      var tf = t.closest(".theory-filter-btn");
+      if (tf) {
+        var val = tf.getAttribute("data-tfilter");
+        document.querySelectorAll(".theory-filter-btn").forEach(function(b) { b.classList.remove("btn-primary"); });
+        tf.classList.add("btn-primary");
+        document.querySelectorAll(".theory-sec").forEach(function(sec) {
+          var s = sec.getAttribute("data-tsec");
+          sec.classList.toggle("hidden", val !== "all" && s !== val);
+        });
+        return;
+      }
+      // Accordion head
+      var ah = t.closest(".acc-head");
+      if (ah) {
+        ah.parentElement.classList.toggle("open");
+        return;
+      }
+      if (t.closest("#expandAllTheoryBtn")) {
+        document.querySelectorAll(".acc-item").forEach(function(i) { i.classList.add("open"); });
+        return;
+      }
+      if (t.closest("#collapseAllTheoryBtn")) {
+        document.querySelectorAll(".acc-item").forEach(function(i) { i.classList.remove("open"); });
+        return;
+      }
+      // Flashcards
+      if (t.closest("#fcCard")) { document.getElementById("fcCard").classList.toggle("flipped"); return; }
+      if (t.closest("#fcPrevBtn")) { fcIdx = (fcIdx - 1 + fcOrder.length) % fcOrder.length; renderFlashcard(); return; }
+      if (t.closest("#fcNextBtn")) { fcIdx = (fcIdx + 1) % fcOrder.length; renderFlashcard(); return; }
+      if (t.closest("#fcShuffleBtn")) { fcOrder = shuffle(fcOrder); fcIdx = 0; renderFlashcard(); showToast("Đã xáo trộn 24 thẻ!"); return; }
+      if (t.closest("#fcMasterBtn")) {
+        var key = fcOrder[fcIdx].f;
+        var pos = fcDone.indexOf(key);
+        if (pos >= 0) fcDone.splice(pos, 1); else fcDone.push(key);
+        safeSetJSON(K_FC_DONE, fcDone);
+        renderFlashcard();
+        return;
+      }
+      // Home actions
+      if (t.closest("#clearHistoryBtn")) { HISTORY = []; safeSetJSON(K_HIST, HISTORY); renderHome(); showToast("Đã xóa lịch sử thi."); return; }
+      if (t.closest("#discardDraftBtn")) { storage.del(K_DRAFT); renderHome(); showToast("Đã bỏ bài thi dở."); return; }
+      if (t.closest("#resumeDraftBtn")) {
+        var d = safeGetJSON(K_DRAFT, null);
+        if (d) {
+          examItems = d.examItems; examIdx = d.examIdx || 0; examAns = d.examAns || {};
+          examFlags = d.examFlags || []; examSecLeft = d.examSecLeft; examTotalSec = d.examTotalSec; examLabel = d.examLabel;
+          switchTab("exam");
+          startExam(true);
+        }
+        return;
+      }
+      if (t.closest("#exportJsonBtn")) {
+        openExport("Xuất questions.json", "questions.json", JSON.stringify(QUESTIONS, null, 2), "application/json");
+        return;
+      }
+      if (t.closest("#downloadReadmeBtn")) {
+        var md = "# Ôn thi Triết học Mác – Lênin (GE4091 - ĐH Đồng Tháp)\n\nỨng dụng đơn trang chạy trực tiếp từ `index.html`, đưa lên GitHub Pages là dùng ngay.\n";
+        openExport("Tải README.md", "README.md", md, "text/markdown");
+        return;
+      }
+      if (t.closest("#closeExportModalBtn")) { document.getElementById("exportModal").classList.remove("open"); return; }
+      if (t.closest("#copyExportBtn")) {
+        var ta = document.getElementById("exportTextarea");
+        ta.select();
+        try { document.execCommand("copy"); showToast("Đã sao chép vào bộ nhớ tạm!"); } catch (err) { showToast("Hãy bôi đen và nhấn Ctrl+C"); }
+        return;
+      }
+      // Exam
+      if (t.closest("#startExamBtn")) { startExam(false); return; }
+      var ob = t.closest("[data-opt-idx]");
+      if (ob) {
+        examAns[examIdx] = Number(ob.getAttribute("data-opt-idx"));
+        saveDraft(); renderExamQuestion(); renderExamPalette();
+        return;
+      }
+      var pb = t.closest("[data-pal-idx]");
+      if (pb) {
+        examIdx = Number(pb.getAttribute("data-pal-idx"));
+        renderExamQuestion(); renderExamPalette();
+        return;
+      }
+      if (t.closest("#examPrevBtn")) { if (examIdx > 0) { examIdx--; renderExamQuestion(); renderExamPalette(); } return; }
+      if (t.closest("#examNextBtn")) { if (examIdx < examItems.length - 1) { examIdx++; renderExamQuestion(); renderExamPalette(); } return; }
+      if (t.closest("#examFlagBtn")) {
+        var idx = examFlags.indexOf(examIdx);
+        if (idx >= 0) examFlags.splice(idx, 1); else examFlags.push(examIdx);
+        saveDraft(); renderExamQuestion(); renderExamPalette();
+        return;
+      }
+      if (t.closest("#openSubmitModalBtn")) {
+        var done = Object.keys(examAns).length;
+        document.getElementById("submitModalMsg").innerHTML = "Bạn đã trả lời <strong>" + done + "/" + examItems.length + "</strong> câu. Còn <strong>" + (examItems.length - done) + "</strong> câu chưa làm.";
+        document.getElementById("submitModal").classList.add("open");
+        return;
+      }
+      if (t.closest("#cancelSubmitBtn")) { document.getElementById("submitModal").classList.remove("open"); return; }
+      if (t.closest("#confirmSubmitBtn")) { finishExam(); return; }
+      if (t.closest("#newExamBtn")) {
+        document.getElementById("examResultBox").style.display = "none";
+        document.getElementById("examSetupCard").style.display = "block";
+        return;
+      }
+      var rf = t.closest(".rev-filter-btn");
+      if (rf) {
+        document.querySelectorAll(".rev-filter-btn").forEach(function(b) { b.classList.remove("btn-ok"); });
+        rf.classList.add("btn-ok");
+        renderReview(rf.getAttribute("data-rfilter"));
+        return;
+      }
+      // Bank
+      if (t.closest(".toggle-ans-btn")) {
+        var ans = t.closest(".q-card").querySelector(".q-ans");
+        var show = ans.classList.toggle("show");
+        t.closest(".toggle-ans-btn").textContent = show ? "Ẩn đáp án" : "Hiện đáp án";
+        return;
+      }
+      if (t.closest("#bankToggleAllAnsBtn")) {
+        bankShowAll = !bankShowAll;
+        document.getElementById("bankToggleAllAnsBtn").textContent = bankShowAll ? "Ẩn tất cả đáp án" : "Hiện tất cả đáp án";
+        renderBank();
+        return;
+      }
+      var bp = t.closest("[data-bpage]");
+      if (bp) {
+        bankPage = Number(bp.getAttribute("data-bpage"));
+        renderBank();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+    });
+
+    // Inputs & Changes
+    document.querySelectorAll("input[name='examMode']").forEach(function(r) {
+      r.addEventListener("change", function() {
+        document.getElementById("customExamOptions").style.display = this.value === "custom" ? "flex" : "none";
+      });
+    });
+    document.getElementById("theorySearchInput").addEventListener("input", function() {
+      var q = this.value.trim().toLowerCase();
+      document.querySelectorAll(".acc-item").forEach(function(item) {
+        if (!q) { item.style.display = ""; return; }
+        var match = item.textContent.toLowerCase().indexOf(q) >= 0;
+        item.style.display = match ? "" : "none";
+        if (match) item.classList.add("open");
+      });
+    });
+    document.getElementById("bankSearchInput").addEventListener("input", function() { bankPage = 1; renderBank(); });
+    document.getElementById("bankChFilter").addEventListener("change", function() { bankPage = 1; renderBank(); });
+    document.getElementById("bankCloFilter").addEventListener("change", function() { bankPage = 1; renderBank(); });
+    document.getElementById("importJsonInput").addEventListener("change", function(ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          var data = JSON.parse(e.target.result);
+          if (Array.isArray(data) && data.length > 0) {
+            QUESTIONS = data; safeSetJSON(K_QS, QUESTIONS);
+            renderHome(); renderBank(); showToast("Đã nhập " + data.length + " câu hỏi!");
+          } else showToast("File JSON không hợp lệ.");
+        } catch (err) { showToast("Không thể đọc file JSON."); }
+      };
+      reader.readAsText(f);
+      ev.target.value = "";
+    });
+  } catch (err) {
+    var b = document.getElementById("jsErrorBanner");
+    if (b) { b.style.display = "block"; b.textContent = "Lỗi khởi tạo: " + err.message; }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
